@@ -82,6 +82,7 @@ button{font:inherit;color:inherit}
 .src{font-size:9.5px;color:var(--muted);white-space:nowrap}
 .src a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
 .src .sep{opacity:.5;margin:0 3px}
+@media (max-width:380px){ .hero-head p{font-size:12px} .src .lbl{display:none} }
 @media (max-width:640px){
   .statusbar{display:grid;grid-template-columns:1fr auto;grid-template-areas:"brand stamp" "weather weather";align-items:center;gap:3px 8px;padding:8px 16px calc(8px + env(safe-area-inset-top))}
   .brand{grid-area:brand}
@@ -107,7 +108,7 @@ button{font:inherit;color:inherit}
   background:radial-gradient(70% 60% at 50% 30%, rgba(255,238,200,.55), transparent 70%);
 }
 .hero-head{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:16px 20px 0;grid-area:head}
-.hero-head p{margin:0;font-size:12.5px;color:var(--ink-2);max-width:32em}
+.hero-head p{margin:0;font-size:12.5px;color:var(--ink-2);max-width:32em;word-break:keep-all}
 .hero-head p b{color:var(--ink)}
 .hero-date{
   flex:0 0 auto;font-size:11px;font-weight:800;letter-spacing:.12em;color:#8A6B4C;
@@ -118,7 +119,7 @@ button{font:inherit;color:inherit}
 .room text{font-family:inherit}
 .hero-side{grid-area:side;display:flex;flex-direction:column;gap:10px;padding:0 12px 12px;position:relative;overflow:hidden}
 .legend-btn{
-  display:inline-flex;align-items:center;gap:7px;padding:7px 13px 7px 8px;border-radius:999px;
+  display:inline-flex;align-items:center;gap:7px;padding:8px 13px 8px 8px;border-radius:999px;
   background:#FFFCF4;border:1px solid #E3CDAB;font-size:12px;font-weight:700;color:#5A4733;
   cursor:pointer;box-shadow:0 4px 10px -8px rgba(100,70,40,.7);transition:transform .16s, box-shadow .16s, background .16s;
 }
@@ -134,7 +135,7 @@ button{font:inherit;color:inherit}
   background:linear-gradient(180deg,#FFFDF7,#FBF2E2);border:1px dashed #E0C8A5;border-radius:16px;
 }
 .coach-note .mini{width:30px;height:30px;flex:0 0 auto;border-radius:10px;display:grid;place-items:center;background:#F3E3C6;border:1px solid #E0C8A5;color:var(--terra);font-weight:900;font-size:15px}
-.coach-note p{margin:0;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.coach-note p{margin:0;font-size:12.5px;color:var(--ink-2);line-height:1.5;word-break:keep-all}
 .coach-note b{color:var(--ink)}
 
 @media (min-width:900px){
@@ -265,7 +266,7 @@ button{font:inherit;color:inherit}
 .prio{flex:0 0 auto;font-size:9.5px;font-weight:900;letter-spacing:.02em;padding:3px 7px;border-radius:7px;background:var(--terra-soft);color:var(--terra-d);margin-top:2px}
 .prio.butter{background:var(--butter-soft);color:#8A641F}
 .plain .txt{flex:1;min-width:0}
-.plain b{font-size:13px;display:block;line-height:1.4}
+.plain b{font-size:13px;display:block;line-height:1.4;word-break:keep-all}
 .plain p{margin:2px 0 0;font-size:11.5px;color:var(--muted)}
 .plain .due{font-size:11px;color:var(--muted);white-space:nowrap;font-weight:700;padding-top:3px}
 
@@ -309,7 +310,7 @@ button{font:inherit;color:inherit}
 .titem{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px dashed var(--line-soft);font-size:11.5px;line-height:1.45}
 .titem:last-child{border-bottom:0;padding-bottom:0}
 .titem .nm{color:var(--ink-2);min-width:0}
-.titem .nm b{display:block;color:var(--ink);font-size:12px;letter-spacing:-.01em;font-weight:700}
+.titem .nm b{display:block;color:var(--ink);font-size:12px;letter-spacing:-.01em;font-weight:700;word-break:keep-all}
 .titem .nm span{color:var(--muted);font-size:10.5px}
 .dday{flex:0 0 auto;font-size:9.5px;font-weight:900;color:#8A641F;background:var(--butter-soft);border:1px solid #EBD6A8;padding:2px 6px;border-radius:999px;margin-top:1px;font-variant-numeric:tabular-nums}
 .dday.soon{color:var(--terra-d);background:var(--terra-soft);border-color:#EDCDBC}
@@ -347,7 +348,7 @@ button{font:inherit;color:inherit}
 .task input:checked + .box svg{opacity:1;transform:scale(1)}
 .task input:focus-visible + .box{outline:2.5px solid #B7653F;outline-offset:3px}
 .task-body{min-width:0;flex:1}
-.task-title{display:block;font-size:13.5px;font-weight:700;line-height:1.4;letter-spacing:-.015em}
+.task-title{display:block;font-size:13.5px;font-weight:700;line-height:1.4;letter-spacing:-.015em;word-break:keep-all}
 .task-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:3px}
 .tag{font-size:9.5px;font-weight:900;padding:2px 6px;border-radius:6px;background:#F1E7D6;color:#806A51}
 .tag.t-terra{background:var(--terra-soft);color:var(--terra-d)}
@@ -422,7 +423,7 @@ button{font:inherit;color:inherit}
       <div class="stamp"><span class="pulse" aria-hidden="true"></span>2026.12.01 (화) 08:30 업데이트</div>
       <div class="weather">
         <span class="wbadge">☀️ 3°C~13°C <span class="sep">·</span> 강수 0% <span class="sep">·</span> 미세먼지 <span class="dust">나쁨 😷</span></span>
-        <span class="src">출처 <a href="https://weather.apple.com/" target="_blank" rel="noopener noreferrer">Apple Weather</a><span class="sep">·</span><a href="https://www.airkorea.or.kr/" target="_blank" rel="noopener noreferrer">AirKorea</a></span>
+        <span class="src"><span class="lbl">출처 </span><a href="https://weather.apple.com/" target="_blank" rel="noopener noreferrer">Apple Weather</a><span class="sep">·</span><a href="https://www.airkorea.or.kr/" target="_blank" rel="noopener noreferrer">AirKorea</a></span>
       </div>
     </div>
   </header>
@@ -430,7 +431,7 @@ button{font:inherit;color:inherit}
   <main>
     <section class="hero" aria-label="코치 비서실 일러스트">
       <div class="hero-head">
-        <p>좋은 아침이에요. <b>오늘 챙길 것만</b> 한 장에 모았어요.</p>
+        <p>좋은 아침이에요. <b>오늘 챙길 것만</b> 모았어요.</p>
         <span class="hero-date">12.01 화</span>
       </div>
       <div class="room-wrap">
@@ -1172,7 +1173,7 @@ button{font:inherit;color:inherit}
   </main>
 </div>
 
-<div class="toast" role="status" aria-live="polite" data-toast>체크리스트를 처음 상태로 되돌렸어요</div>
+<div class="toast" role="status" aria-live="polite" data-toast></div>
 
 <script>
 (function(){
