@@ -1,0 +1,1209 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7EDDB">
+<meta name="description" content="코치가 매일 아침 정리하는 비서실 대시보드 — Dream Story 호스팅, 부업 파이프라인, 오늘 할 일.">
+<meta name="color-scheme" content="light">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="코치 비서실">
+<title>코치 비서실 · 2026.12.01</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23F7EDDB'/%3E%3Cpath d='M20 46V18h24M20 32h17' fill='none' stroke='%23C9714F' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --cream:#F7EDDB; --paper:#FFFCF5; --paper-2:#FFF8EC;
+  --ink:#3B2E24; --ink-2:#6E5C4B; --muted:#9A8874;
+  --line:#E9DAC2; --line-soft:#F0E4D0;
+  --wood:#C99B6C; --wood-d:#A97A4E;
+  --terra:#C9714F; --terra-d:#A9512F; --terra-soft:#F7E3D8;
+  --sage:#8FA98B; --sage-d:#5F7C5A; --sage-soft:#E7EEE2;
+  --butter:#F1D28C; --butter-soft:#FBF0D4;
+  --bar:96px; --r:20px;
+  --shadow:0 1px 0 rgba(255,255,255,.85) inset, 0 14px 30px -24px rgba(83,56,29,.55);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+  font-size:15px; line-height:1.55; letter-spacing:-.01em;
+  background:
+    radial-gradient(1100px 620px at 12% -8%, #FFF8EA 0%, rgba(255,248,234,0) 62%),
+    radial-gradient(900px 520px at 104% 6%, #F8E6C9 0%, rgba(248,230,201,0) 58%),
+    linear-gradient(180deg,#F8EEDC 0%,#F2E5D0 55%,#EEDFC6 100%);
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+}
+body::after{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:1; opacity:.05; mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+a{color:var(--terra-d);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2.5px solid #B7653F;outline-offset:3px}
+.app{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:0 16px calc(40px + env(safe-area-inset-bottom))}
+
+/* ---------- status bar ---------- */
+.statusbar{
+  position:sticky; top:0; z-index:60;
+  margin:0 -16px; padding:10px 18px calc(10px + env(safe-area-inset-top));
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 14px;
+  background:rgba(250,242,229,.82); backdrop-filter:blur(16px) saturate(1.1); -webkit-backdrop-filter:blur(16px) saturate(1.1);
+  border-bottom:1px solid rgba(170,135,92,.20);
+}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-mark{
+  width:40px;height:40px;flex:0 0 auto;border-radius:13px;display:grid;place-items:center;
+  background:linear-gradient(160deg,#FFF7E6,#F3DFC0); border:1px solid #E4CBA6;
+  color:var(--terra); font-weight:900; font-size:20px; letter-spacing:0;
+  box-shadow:0 6px 14px -10px rgba(120,80,45,.8), 0 1px 0 #fff inset;
+  transform:rotate(-3deg);
+}
+.brand-txt{min-width:0}
+.kicker{font-size:8.5px;letter-spacing:.2em;color:var(--muted);font-weight:800;margin:0;line-height:1.2}
+.brand h1{font-size:17px;margin:0;letter-spacing:-.03em;line-height:1.25;white-space:nowrap}
+.status-right{display:flex;flex-direction:column;align-items:flex-end;gap:3px;margin-left:auto}
+.stamp{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--sage);box-shadow:0 0 0 0 rgba(143,169,139,.6);animation:pulse 2.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(143,169,139,.55)}70%{box-shadow:0 0 0 7px rgba(143,169,139,0)}100%{box-shadow:0 0 0 0 rgba(143,169,139,0)}}
+.weather{display:flex;align-items:center;gap:4px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%;padding-bottom:1px}
+.weather::-webkit-scrollbar{display:none}
+.wbadge{
+  display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+  padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:700;
+  background:linear-gradient(180deg,#FFF9ED,#FBEED8);border:1px solid #E8D3B2;color:#5F4A34;
+  box-shadow:0 1px 0 #fff inset;
+}
+.wbadge .dust{color:#A9512F}
+.src{font-size:10px;color:var(--muted);white-space:nowrap}
+.src a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+.src .sep{opacity:.5;margin:0 3px}
+@media (max-width:640px){
+  .status-right{align-items:flex-start;width:100%;margin-left:0}
+  .stamp{font-size:11px}
+  .brand h1{font-size:16px}
+}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;margin:16px 0 0;border-radius:26px;overflow:hidden;
+  background:
+    radial-gradient(120% 78% at 50% -10%, #FFFAEF 0%, #F9EDD9 46%, #F2E2C8 100%);
+  border:1px solid rgba(180,144,98,.28);
+  box-shadow:0 24px 60px -46px rgba(83,56,29,.75), 0 1px 0 rgba(255,255,255,.9) inset;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(70% 60% at 50% 30%, rgba(255,238,200,.55), transparent 70%);
+}
+.hero-head{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:16px 20px 0}
+.hero-head p{margin:0;font-size:12.5px;color:var(--ink-2);max-width:32em}
+.hero-head p b{color:var(--ink)}
+.hero-date{
+  flex:0 0 auto;font-size:11px;font-weight:800;letter-spacing:.12em;color:#8A6B4C;
+  padding:5px 10px;border-radius:999px;border:1px solid #DFC7A4;background:#FFF9EC;
+}
+.room-wrap{position:relative;padding:2px 4px 0}
+.room{display:block;width:100%;height:auto;overflow:visible}
+.room text{font-family:inherit}
+.legend{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:2px 12px 12px;position:relative}
+.legend-btn{
+  display:inline-flex;align-items:center;gap:7px;padding:7px 13px 7px 8px;border-radius:999px;
+  background:#FFFCF4;border:1px solid #E3CDAB;font-size:12px;font-weight:700;color:#5A4733;
+  cursor:pointer;box-shadow:0 4px 10px -8px rgba(100,70,40,.7);transition:transform .16s, box-shadow .16s, background .16s;
+}
+.legend-btn:hover{transform:translateY(-1px);background:#FFF7E6;box-shadow:0 8px 16px -12px rgba(100,70,40,.8)}
+.legend-btn .num{
+  width:19px;height:19px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#FFF6E4;font-size:10.5px;font-weight:800
+}
+.legend-btn:nth-child(1) .num{background:#C9714F}
+.legend-btn:nth-child(2) .num{background:#8A6B4C}
+.legend-btn:nth-child(3) .num{background:#5F7C5A}
+.coach-note{
+  position:relative;display:flex;gap:11px;align-items:flex-start;margin:0 14px 14px;padding:11px 14px;
+  background:linear-gradient(180deg,#FFFDF7,#FBF2E2);border:1px dashed #E0C8A5;border-radius:16px;
+}
+.coach-note .mini{width:30px;height:30px;flex:0 0 auto;border-radius:10px;display:grid;place-items:center;background:#F3E3C6;border:1px solid #E0C8A5;color:var(--terra);font-weight:900;font-size:15px}
+.coach-note p{margin:0;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.coach-note b{color:var(--ink)}
+
+/* ---------- tabs ---------- */
+.tabs{
+  position:sticky;top:var(--bar);z-index:50;
+  display:flex;gap:5px;padding:5px;margin:14px 0 4px;
+  background:rgba(250,242,229,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid rgba(180,144,98,.26);border-radius:16px;overflow-x:auto;scrollbar-width:none;
+  box-shadow:0 10px 24px -22px rgba(83,56,29,.8);
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;
+  padding:9px 14px;border-radius:12px;border:0;background:transparent;
+  font-size:13px;font-weight:700;color:var(--ink-2);cursor:pointer;white-space:nowrap;
+  transition:background .18s,color .18s,transform .18s;
+}
+.tab:hover{background:#F4E6D1;color:var(--ink)}
+.tab[aria-selected="true"]{background:var(--ink);color:#FFF8EA;box-shadow:0 6px 14px -10px rgba(60,40,22,.9)}
+.tab .em{font-size:14px;line-height:1}
+@media (max-width:430px){ .tab{padding:8px 11px;font-size:12.5px} }
+
+/* ---------- sections ---------- */
+.panel{display:none;padding-top:10px}
+.panel.is-active{display:block;animation:fade .38s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.sec-head{display:flex;align-items:center;gap:12px;margin:18px 2px 12px}
+.sec-ico{
+  width:44px;height:44px;flex:0 0 auto;border-radius:15px;display:grid;place-items:center;font-size:21px;
+  background:linear-gradient(160deg,#FFF6E4,#F2DFC2);border:1px solid #E4CBA6;
+  box-shadow:0 1px 0 #fff inset,0 8px 16px -14px rgba(100,70,40,.8)
+}
+.sec-head h2{font-size:19px;margin:0;letter-spacing:-.03em;line-height:1.3}
+.sec-head p{margin:2px 0 0;font-size:12px;color:var(--muted)}
+.sec-head .chip{margin-left:auto}
+.grid{display:grid;gap:12px;grid-template-columns:1fr}
+@media (min-width:780px){
+  .grid{grid-template-columns:1.08fr .92fr}
+  .grid .wide{grid-column:1/-1}
+}
+.card{
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:16px;
+  box-shadow:var(--shadow);min-width:0;
+}
+.card h3{display:flex;align-items:center;gap:8px;font-size:14.5px;margin:0 0 11px;letter-spacing:-.02em}
+.card h3 .ico{font-size:15px}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.card-top h3{margin:0}
+.chip{
+  display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;
+  font-size:10.5px;font-weight:800;letter-spacing:.01em;background:#F3E7D2;color:#7A6247;white-space:nowrap
+}
+.chip.terra{background:var(--terra-soft);color:var(--terra-d)}
+.chip.sage{background:var(--sage-soft);color:var(--sage-d)}
+.chip.butter{background:var(--butter-soft);color:#8A641F}
+.chip.ghost{background:transparent;border:1px solid var(--line);color:var(--muted);font-weight:700}
+.muted{color:var(--muted)}
+.small{font-size:11.5px}
+.hint{margin:10px 0 0;font-size:11.5px;color:var(--muted)}
+.hint b{color:var(--ink-2)}
+
+/* timeline */
+.timeline{list-style:none;margin:2px 0 0;padding:0}
+.timeline li{position:relative;display:grid;grid-template-columns:86px 1fr;gap:14px;padding:0 0 16px}
+.timeline li::before{content:"";position:absolute;left:92px;top:8px;bottom:-2px;width:2px;background:linear-gradient(180deg,var(--line),rgba(233,218,194,0))}
+.timeline li:last-child{padding-bottom:2px}
+.timeline li:last-child::before{display:none}
+.timeline .t{font-size:11.5px;font-weight:800;color:var(--terra-d);padding-top:1px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.timeline .body{position:relative;padding-left:16px}
+.timeline .body::before{
+  content:"";position:absolute;left:-6px;top:6px;width:9px;height:9px;border-radius:50%;
+  background:#FFFDF6;border:2.5px solid var(--terra);box-shadow:0 0 0 3px #FBF1E1
+}
+.timeline li.mid .body::before{background:var(--butter);border-color:#D9B061}
+.timeline li.end .body::before{background:var(--sage);border-color:var(--sage-d)}
+.timeline b{display:block;font-size:13.5px;line-height:1.35}
+.timeline p{margin:1px 0 0;font-size:11.5px;color:var(--muted)}
+.clean-bar{height:6px;border-radius:99px;background:#F0E3CD;margin-top:7px;overflow:hidden}
+.clean-bar i{display:block;height:100%;border-radius:99px;background:repeating-linear-gradient(115deg,#E0BE84 0 6px,#F1D8AC 6px 12px);background-size:24px 100%;animation:bar 14s linear infinite}
+@keyframes bar{to{background-position:24px 0}}
+
+/* week */
+.week{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+@media (min-width:560px){ .week{grid-template-columns:repeat(8,1fr)} }
+.day{
+  position:relative;display:flex;flex-direction:column;gap:2px;min-height:80px;padding:7px 7px 8px;
+  border:1px solid var(--line);border-radius:11px;background:linear-gradient(180deg,#FFFDF7,#FDF8EE);overflow:hidden;
+}
+.day .d{font-size:9.5px;color:var(--muted);font-weight:800;letter-spacing:.02em}
+.day .g{font-size:11.5px;font-weight:800;line-height:1.25;letter-spacing:-.02em;word-break:keep-all}
+.day .k{font-size:9.5px;color:var(--muted);font-weight:700;margin-top:auto}
+.day.today{background:linear-gradient(165deg,#FFF3D3,#FBE7B9);border-color:#E3C286;box-shadow:0 6px 14px -14px rgba(150,105,45,.9)}
+.day.today .k{color:#8A641F}
+.day.turn .g{color:#A9512F}
+.day.empty{background:repeating-linear-gradient(135deg,#FBF4E6 0 7px,#F7EDDA 7px 14px);border-style:dashed;color:var(--muted);align-items:center;justify-content:center;text-align:center}
+.day.empty .g{font-size:11px;color:var(--muted)}
+@media (max-width:420px){ .day{min-height:74px;padding:6px} .day .g{font-size:10.5px} }
+
+/* confirm */
+.plain{list-style:none;margin:0;padding:0}
+.plain li{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.plain li:last-child{border-bottom:0;padding-bottom:0}
+.plain li:first-child{padding-top:0}
+.prio{flex:0 0 auto;font-size:9.5px;font-weight:900;letter-spacing:.02em;padding:3px 7px;border-radius:7px;background:var(--terra-soft);color:var(--terra-d);margin-top:2px}
+.prio.butter{background:var(--butter-soft);color:#8A641F}
+.plain .txt{flex:1;min-width:0}
+.plain b{font-size:13px;display:block;line-height:1.4}
+.plain p{margin:2px 0 0;font-size:11.5px;color:var(--muted)}
+.plain .due{font-size:11px;color:var(--muted);white-space:nowrap;font-weight:700;padding-top:3px}
+
+/* side hustles */
+.feature{
+  background:
+    radial-gradient(120% 120% at 0% 0%, #FFFAEB 0%, #FBEFD3 55%, #F7E4BE 100%);
+  border-color:#E8D0A2;
+}
+.badge-live{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:900;color:#3F6B3C;background:#E6F0DF;border:1px solid #C8DBBC;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.badge-live i{width:6px;height:6px;border-radius:50%;background:#7CA35F;box-shadow:0 0 0 0 rgba(124,163,95,.6);animation:pulse 2.2s infinite}
+.gig{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:2px 0 4px}
+.gig b{font-size:16px;letter-spacing:-.02em}
+.gig .no{font-size:11px;font-weight:800;color:#8A641F;background:#FFF6DE;border:1px solid #E9D3A3;border-radius:7px;padding:2px 7px;font-variant-numeric:tabular-nums}
+.gig-sub{margin:0 0 12px;font-size:12px;color:var(--ink-2)}
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:7px;width:100%;
+  padding:11px 14px;border-radius:13px;background:var(--ink);color:#FFF8E9;
+  font-size:13px;font-weight:800;letter-spacing:-.01em;text-decoration:none;
+  box-shadow:0 10px 20px -14px rgba(50,32,18,.9);transition:transform .16s, background .16s;
+}
+.btn:hover{text-decoration:none;background:#2F241C;transform:translateY(-1px)}
+.btn .arw{opacity:.7;font-weight:700}
+.rows{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:7px}
+.rows li{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--ink-2)}
+.rows .b{flex:0 0 auto;width:18px;height:18px;border-radius:6px;background:#FFF9EA;border:1px solid #E9D7B7;display:grid;place-items:center;font-size:10px;margin-top:1px}
+.rows b{color:var(--ink);font-variant-numeric:tabular-nums}
+
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.steps li{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--ink-2)}
+.steps .dot{flex:0 0 auto;width:17px;height:17px;border-radius:50%;display:grid;place-items:center;font-size:9px;font-weight:900;margin-top:1px;background:var(--sage-soft);color:var(--sage-d)}
+.steps .dot.now{background:var(--butter-soft);color:#8A641F}
+.steps b{color:var(--ink)}
+
+.trials{display:grid;gap:12px;grid-template-columns:1fr}
+@media (min-width:820px){ .trials{grid-template-columns:repeat(3,1fr)} }
+.tgroup{border:1px solid var(--line-soft);border-radius:15px;padding:12px;background:linear-gradient(180deg,#FFFDF7,#FEF9F0)}
+.tgroup h4{margin:0 0 8px;font-size:12px;display:flex;align-items:center;gap:6px;letter-spacing:-.01em}
+.tgroup h4 .n{margin-left:auto;font-size:10px;color:var(--muted);font-weight:800}
+.titem{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px dashed var(--line-soft);font-size:11.5px;line-height:1.45}
+.titem:last-child{border-bottom:0;padding-bottom:0}
+.titem .nm{color:var(--ink-2);min-width:0}
+.titem .nm b{display:block;color:var(--ink);font-size:12px;letter-spacing:-.01em;font-weight:700}
+.titem .nm span{color:var(--muted);font-size:10.5px}
+.dday{flex:0 0 auto;font-size:9.5px;font-weight:900;color:#8A641F;background:var(--butter-soft);border:1px solid #EBD6A8;padding:2px 6px;border-radius:999px;margin-top:1px;font-variant-numeric:tabular-nums}
+.dday.soon{color:var(--terra-d);background:var(--terra-soft);border-color:#EDCDBC}
+.dday.today{color:#FFF8E9;background:var(--terra);border-color:var(--terra)}
+.dday.wait{color:var(--muted);background:#F6EFE2;border-color:#EADCC6}
+
+/* todo */
+.todo-top{display:flex;align-items:center;gap:14px}
+.ring{
+  --p:0; flex:0 0 auto;width:60px;height:60px;border-radius:50%;position:relative;display:grid;place-items:center;
+  background:conic-gradient(var(--sage) calc(var(--p)*1%), #EDE0C9 0);
+  transition:background .3s;
+}
+.ring::before{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--paper);box-shadow:0 1px 0 #fff inset}
+.ring span{position:relative;font-size:12.5px;font-weight:900;letter-spacing:-.03em;color:var(--ink)}
+.todo-top .t-txt{min-width:0}
+.todo-top h3{margin:0 0 2px}
+.todo-top p{margin:0;font-size:11.5px;color:var(--muted)}
+.progressbar{height:7px;border-radius:99px;background:#F0E4CF;margin-top:12px;overflow:hidden}
+.progressbar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#A9C0A3,#7E9A79);transition:width .35s ease}
+.tasks{display:grid;gap:2px;margin-top:4px}
+.task{
+  display:flex;align-items:flex-start;gap:11px;padding:11px 10px;border-radius:13px;cursor:pointer;
+  border:1px solid transparent;transition:background .16s,border-color .16s;position:relative;
+}
+.task:hover{background:#FFFBF1;border-color:var(--line-soft)}
+.task input{position:absolute;opacity:0;width:1px;height:1px}
+.box{
+  flex:0 0 auto;width:23px;height:23px;border-radius:8px;border:1.8px solid #CDB695;background:#FFFEFA;
+  display:grid;place-items:center;margin-top:0;transition:background .18s,border-color .18s,transform .18s;
+}
+.box svg{width:13px;height:13px;opacity:0;transform:scale(.6);transition:opacity .18s,transform .18s}
+.task input:checked + .box{background:var(--sage);border-color:var(--sage-d)}
+.task input:checked + .box svg{opacity:1;transform:scale(1)}
+.task input:focus-visible + .box{outline:2.5px solid #B7653F;outline-offset:3px}
+.task-body{min-width:0;flex:1}
+.task-title{display:block;font-size:13.5px;font-weight:700;line-height:1.4;letter-spacing:-.015em}
+.task-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:3px}
+.tag{font-size:9.5px;font-weight:900;padding:2px 6px;border-radius:6px;background:#F1E7D6;color:#806A51}
+.tag.t-terra{background:var(--terra-soft);color:var(--terra-d)}
+.tag.t-sage{background:var(--sage-soft);color:var(--sage-d)}
+.tag.t-butter{background:var(--butter-soft);color:#8A641F}
+.tag.t-plum{background:#F0E4EC;color:#7C5570}
+.due-t{font-size:10.5px;color:var(--muted);font-weight:700}
+.task.done{background:#FBF7EE}
+.task.done .task-title{text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:#C6B49B;color:var(--muted)}
+.task.done .box{background:var(--sage);border-color:var(--sage-d)}
+.task.done .box svg{opacity:1;transform:scale(1)}
+.reset{
+  display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:9px;border:1px solid var(--line);
+  background:#FFFDF7;color:var(--muted);font-size:10.5px;font-weight:800;cursor:pointer
+}
+.reset:hover{color:var(--ink);background:#FFF7E9}
+.local-note{display:flex;align-items:center;gap:6px;margin-top:12px;font-size:10.5px;color:var(--muted)}
+
+/* footer */
+.foot{margin:26px 4px 0;padding:16px 4px 0;border-top:1px solid rgba(170,135,92,.24);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+.foot p{margin:0;font-size:10.5px;color:var(--muted);line-height:1.6}
+.foot .seal{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:800;color:#8A6B4C;background:#FBF1DF;border:1px solid #E7D3B2;border-radius:999px;padding:4px 9px}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,16px);
+  background:var(--ink);color:#FFF8E9;font-size:12px;font-weight:700;padding:10px 16px;border-radius:999px;
+  box-shadow:0 18px 34px -18px rgba(40,26,14,.9);opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;z-index:80;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* svg animation */
+.critter .eyes{transform-box:fill-box;transform-origin:center;animation:blink 5.4s infinite}
+@keyframes blink{0%,91%,100%{transform:scaleY(1)}93.5%,96%{transform:scaleY(.08)}}
+.bob{transform-box:fill-box;transform-origin:center bottom;animation:bob 4.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.4px)}}
+.plant{transform-box:fill-box;transform-origin:bottom center;animation:sway 7s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-.7deg)}50%{transform:rotate(.9deg)}}
+.steam path{transform-box:fill-box;animation:steam 4.2s ease-in-out infinite;opacity:0}
+@keyframes steam{0%{opacity:0;transform:translateY(4px) scaleY(.9)}25%{opacity:.75}70%{opacity:.25}100%{opacity:0;transform:translateY(-16px) scaleY(1.15)}}
+.lampglow{animation:glowpulse 5.5s ease-in-out infinite}
+@keyframes glowpulse{0%,100%{opacity:.92}50%{opacity:1}}
+.motes circle{animation:float 9s ease-in-out infinite;transform-box:fill-box}
+@keyframes float{0%,100%{transform:translate(0,0);opacity:.25}50%{transform:translate(4px,-14px);opacity:.8}}
+.hs{cursor:pointer;outline:none}
+.hs .halo{transition:opacity .25s}
+.hs:hover .halo,.hs:focus-visible .halo{opacity:.5}
+.hs .tip{transition:opacity .18s}
+.hs:hover .tip,.hs:focus-visible .tip{opacity:1}
+.hs:focus-visible{cursor:pointer}
+.hs > circle{transition:transform .2s;transform-box:fill-box;transform-origin:center}
+.hs:hover > circle,.hs:focus-visible > circle{transform:scale(1.14)}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="statusbar" role="banner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">ㅋ</div>
+      <div class="brand-txt">
+        <p class="kicker">PICKLE OFFICE</p>
+        <h1>코치 비서실</h1>
+      </div>
+    </div>
+    <div class="status-right">
+      <div class="stamp"><span class="pulse" aria-hidden="true"></span>2026.12.01 (화) 08:30 업데이트</div>
+      <div class="weather">
+        <span class="wbadge">☀️ 3°C~13°C <span class="sep">·</span> 강수 0% <span class="sep">·</span> 미세먼지 <span class="dust">나쁨 😷</span></span>
+        <span class="src">출처 <a href="https://weather.apple.com/" target="_blank" rel="noopener noreferrer">Apple Weather</a><span class="sep">·</span><a href="https://www.airkorea.or.kr/" target="_blank" rel="noopener noreferrer">AirKorea</a></span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="코치 비서실 일러스트">
+      <div class="hero-head">
+        <p>좋은 아침이에요. <b>오늘 챙길 것만</b> 한 장에 모았어요.</p>
+        <span class="hero-date">12.01 화</span>
+      </div>
+      <div class="room-wrap">
+        <svg class="room" viewBox="60 4 840 626" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="코치가 일하는 아늑한 비서실 풍경. 숙소 모니터, 부업 보드, 12월 달력은 눌러서 해당 탭으로 이동할 수 있어요.">
+<defs>
+<linearGradient id="gFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0DABB"/><stop offset="1" stop-color="#E3C6A0"/></linearGradient>
+<linearGradient id="gWallL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBF2E3"/><stop offset="1" stop-color="#F2E3CC"/></linearGradient>
+<linearGradient id="gWallR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6EAD6"/><stop offset="1" stop-color="#EAD7BB"/></linearGradient>
+<linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF4DA"/><stop offset=".55" stop-color="#FCE6BE"/><stop offset="1" stop-color="#F7D8A9"/></linearGradient>
+<linearGradient id="gRug" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBF1DE"/><stop offset="1" stop-color="#F3E2C7"/></linearGradient>
+<linearGradient id="gDesk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D6A97A"/><stop offset="1" stop-color="#C08F5F"/></linearGradient>
+<linearGradient id="gScreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFDF6"/><stop offset="1" stop-color="#F7EBD8"/></linearGradient>
+<linearGradient id="gFeature" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3D6"/><stop offset="1" stop-color="#F8E4B8"/></linearGradient>
+<radialGradient id="gLamp"><stop offset="0" stop-color="#FFE2A8" stop-opacity=".85"/><stop offset=".55" stop-color="#FFDCA0" stop-opacity=".28"/><stop offset="1" stop-color="#FFD79A" stop-opacity="0"/></radialGradient>
+<radialGradient id="gBeam" cx=".2" cy=".1" r=".9"><stop offset="0" stop-color="#FFF1CC" stop-opacity=".7"/><stop offset="1" stop-color="#FFF1CC" stop-opacity="0"/></radialGradient>
+<radialGradient id="gVig" cx=".5" cy=".45" r=".72"><stop offset=".62" stop-color="#8A5F35" stop-opacity="0"/><stop offset="1" stop-color="#8A5F35" stop-opacity=".16"/></radialGradient>
+<filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5"/></filter>
+<filter id="soft2" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2"/></filter>
+<filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="7"/></filter>
+</defs>
+<g class="scene">
+<polygon points="480,30.2 809.1,220.2 809.1,395 480,205" fill="url(#gWallR)" />
+<polygon points="480,30.2 150.9,220.2 150.9,395 480,205" fill="url(#gWallL)" />
+<polyline points="150.9,220.2 480,30.2 809.1,220.2" fill="none" stroke="#E0C9A7" stroke-width="3.4" stroke-linejoin="round"/>
+<polygon points="480,30.2 809.1,220.2 809.1,227 480,37" fill="#E9D5B6" opacity=".55"/>
+<polygon points="480,30.2 480,37 150.9,227 150.9,220.2" fill="#EFDCC0" opacity=".45"/>
+<polygon points="480,205 809.1,395 480,585 150.9,395" fill="url(#gFloor)" />
+<line x1="447.1" y1="224" x2="776.2" y2="414" stroke="rgba(150,108,68,.16)" stroke-width="1.4"/>
+<line x1="414.2" y1="243" x2="743.3" y2="433" stroke="rgba(255,246,228,.30)" stroke-width="1.4"/>
+<line x1="381.3" y1="262" x2="710.4" y2="452" stroke="rgba(150,108,68,.16)" stroke-width="1.4"/>
+<line x1="348.4" y1="281" x2="677.5" y2="471" stroke="rgba(255,246,228,.30)" stroke-width="1.4"/>
+<line x1="315.5" y1="300" x2="644.5" y2="490" stroke="rgba(150,108,68,.16)" stroke-width="1.4"/>
+<line x1="282.5" y1="319" x2="611.6" y2="509" stroke="rgba(255,246,228,.30)" stroke-width="1.4"/>
+<line x1="249.6" y1="338" x2="578.7" y2="528" stroke="rgba(150,108,68,.16)" stroke-width="1.4"/>
+<line x1="216.7" y1="357" x2="545.8" y2="547" stroke="rgba(255,246,228,.30)" stroke-width="1.4"/>
+<line x1="183.8" y1="376" x2="512.9" y2="566" stroke="rgba(150,108,68,.16)" stroke-width="1.4"/>
+<line x1="512.9" y1="224" x2="183.8" y2="414" stroke="rgba(150,108,68,.07)" stroke-width="1"/>
+<line x1="545.8" y1="243" x2="216.7" y2="433" stroke="rgba(150,108,68,.07)" stroke-width="1"/>
+<line x1="578.7" y1="262" x2="249.6" y2="452" stroke="rgba(150,108,68,.07)" stroke-width="1"/>
+<line x1="611.6" y1="281" x2="282.5" y2="471" stroke="rgba(150,108,68,.07)" stroke-width="1"/>
+<line x1="644.5" y1="300" x2="315.5" y2="490" stroke="rgba(150,108,68,.07)" stroke-width="1"/>
+<line x1="677.5" y1="319" x2="348.4" y2="509" stroke="rgba(150,108,68,.07)" stroke-width="1"/>
+<line x1="710.4" y1="338" x2="381.3" y2="528" stroke="rgba(150,108,68,.07)" stroke-width="1"/>
+<line x1="743.3" y1="357" x2="414.2" y2="547" stroke="rgba(150,108,68,.07)" stroke-width="1"/>
+<line x1="776.2" y1="376" x2="447.1" y2="566" stroke="rgba(150,108,68,.07)" stroke-width="1"/>
+<polygon points="480,195.1 150.9,385.1 150.9,395 480,205" fill="#E4CBA8" stroke="rgba(120,84,48,.14)"/>
+<polygon points="480,195.1 809.1,385.1 809.1,395 480,205" fill="#DCC19C" stroke="rgba(120,84,48,.14)"/>
+<polygon points="447.1,79.6 338.5,142.3 338.5,231.6 447.1,168.9" fill="#C79A6B" rx="3"/>
+<polygon points="443.1,86.4 342.4,144.6 342.4,224.8 443.1,166.6" fill="url(#gSky)" />
+<polygon points="440.5,167 401,189.8 401,170.8 440.5,148" fill="rgba(197,168,124,.35)" />
+<polygon points="414.2,182.2 368.1,208.8 368.1,195.5 414.2,168.9" fill="rgba(183,154,112,.28)" />
+<circle cx="425.7" cy="116.6" r="15" fill="#FFE9B8" opacity=".9"/>
+<line x1="392.8" y1="110.9" x2="392.8" y2="200.2" stroke="#D3AA7B" stroke-width="4"/>
+<line x1="447.1" y1="124.1" x2="338.5" y2="186.8" stroke="#D3AA7B" stroke-width="4"/>
+<g ><polygon points="462.2,173.8 345.7,241.1 345.7,246.4 462.2,179.2" fill="#C9A176" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="334.5,234.6 345.7,241.1 345.7,246.4 334.5,240" fill="#D8B68E" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="451,167.4 462.2,173.8 345.7,241.1 334.5,234.6" fill="#E2C19D" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/></g>
+<path d="M 447.7 79.2 C 476.7 77.7, 452 131.9, 445.4 171.8 L 432.3 179.4 C 435.6 137.6, 415.8 116.7, 426.7 91.4 Z" fill="#FBF1DC" opacity=".88"/>
+<path d="M 339.1 141.9 C 313.8 171.8, 335.2 199.3, 340.1 232.6 L 353.3 224.9 C 349 187.5, 364.8 146.1, 354.9 132.8 Z" fill="#FBF1DC" opacity=".85"/>
+<polygon points="299,168.9 243.1,201.2 243.1,263.9 299,231.6" fill="#DDBB90" />
+<polygon points="295.7,174.6 246.3,203.1 246.3,258.2 295.7,229.7" fill="#FFF9EC" />
+<polygon points="287.5,224.9 287.5,202.1 267.7,213.6 267.7,236.4" fill="#C9714F" opacity=".85"/>
+<path d="M 267.7 236.4 A 22 22 0 0 1 248 247.8 L 248 248 Z" fill="#C9714F" opacity=".55"/>
+<circle cx="261.2" cy="211.7" r="14" fill="#8FA98B" opacity=".8"/>
+<polygon points="504.7,84.3 616.6,149 616.6,228.8 504.7,164.2" fill="#DCC3A0" stroke="rgba(120,84,48,.18)"/>
+<polygon points="507,88.3 614.3,150.3 614.3,224.8 507,162.8" fill="#FFFDF6" />
+<g ><polygon points="613.3,228.4 608,231.4 608,233.7 613.3,230.6" fill="#D8C3A4" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="502.7,170.6 608,231.4 608,233.7 502.7,172.9" fill="#E2CFB4" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="508,167.6 613.3,228.4 608,231.4 502.7,170.6" fill="#EADCC6" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/></g>
+<g transform="matrix(32.909,19.000,0,38.000,507.0,88.3)">
+<text x=".18" y=".33" font-size=".30" font-weight="800" fill="#3B2E24" letter-spacing=".02">부업 보드</text>
+<text x="2.1" y=".33" font-size=".17" fill="#A08A70">이번 주</text>
+<line x1=".18" y1=".44" x2="3.1" y2=".44" stroke="#E7D6BC" stroke-width=".022"/>
+<text x="0.2" y=".63" font-size=".16" font-weight="700" fill="#8A745C">크몽</text>
+<rect x="0.2" y="0.7" width=".94" height=".52" rx=".04" fill="#F5D97F" opacity="0.95" transform="rotate(1.2 0.6 1)"/>
+<rect x="0.2" y="0.8" width=".62" height=".05" rx=".025" fill="rgba(75,50,28,.30)" transform="rotate(1.2 0.6 1)"/>
+<rect x="0.2" y="1" width=".44" height=".045" rx=".022" fill="rgba(75,50,28,.20)" transform="rotate(1.2 0.6 1)"/>
+<text x="0.2" y="1.2" font-size=".115" fill="rgba(70,48,26,.65)" transform="rotate(1.2 0.6 1)">1호 판매</text>
+<rect x="0.2" y="1.3" width=".94" height=".52" rx=".04" fill="#F5D97F" opacity="0.62" transform="rotate(1.2 0.6 1.6)"/>
+<rect x="0.2" y="1.5" width=".62" height=".05" rx=".025" fill="rgba(75,50,28,.30)" transform="rotate(1.2 0.6 1.6)"/>
+<rect x="0.2" y="1.6" width=".44" height=".045" rx=".022" fill="rgba(75,50,28,.20)" transform="rotate(1.2 0.6 1.6)"/>
+<text x="0.2" y="1.8" font-size=".115" fill="rgba(70,48,26,.65)" transform="rotate(1.2 0.6 1.6)">포트폴리오</text>
+<text x="1.3" y=".63" font-size=".16" font-weight="700" fill="#8A745C">릴스</text>
+<rect x="1.3" y="0.7" width=".94" height=".52" rx=".04" fill="#F2C3B0" opacity="0.95" transform="rotate(-1.2 1.7 1)"/>
+<rect x="1.3" y="0.8" width=".62" height=".05" rx=".025" fill="rgba(75,50,28,.30)" transform="rotate(-1.2 1.7 1)"/>
+<rect x="1.3" y="1" width=".44" height=".045" rx=".022" fill="rgba(75,50,28,.20)" transform="rotate(-1.2 1.7 1)"/>
+<text x="1.3" y="1.2" font-size=".115" fill="rgba(70,48,26,.65)" transform="rotate(-1.2 1.7 1)">22호 전달</text>
+<rect x="1.3" y="1.3" width=".94" height=".52" rx=".04" fill="#F2C3B0" opacity="0.62" transform="rotate(-1.2 1.7 1.6)"/>
+<rect x="1.3" y="1.5" width=".62" height=".05" rx=".025" fill="rgba(75,50,28,.30)" transform="rotate(-1.2 1.7 1.6)"/>
+<rect x="1.3" y="1.6" width=".44" height=".045" rx=".022" fill="rgba(75,50,28,.20)" transform="rotate(-1.2 1.7 1.6)"/>
+<text x="1.3" y="1.8" font-size=".115" fill="rgba(70,48,26,.65)" transform="rotate(-1.2 1.7 1.6)">링크 교체</text>
+<text x="2.4" y=".63" font-size=".16" font-weight="700" fill="#8A745C">블로그</text>
+<rect x="2.4" y="0.7" width=".94" height=".52" rx=".04" fill="#C7D8BC" opacity="0.95" transform="rotate(1.2 2.8 1)"/>
+<rect x="2.4" y="0.8" width=".62" height=".05" rx=".025" fill="rgba(75,50,28,.30)" transform="rotate(1.2 2.8 1)"/>
+<rect x="2.4" y="1" width=".44" height=".045" rx=".022" fill="rgba(75,50,28,.20)" transform="rotate(1.2 2.8 1)"/>
+<text x="2.4" y="1.2" font-size=".115" fill="rgba(70,48,26,.65)" transform="rotate(1.2 2.8 1)">심사 신청</text>
+<rect x="2.4" y="1.3" width=".94" height=".52" rx=".04" fill="#C7D8BC" opacity="0.62" transform="rotate(1.2 2.8 1.6)"/>
+<rect x="2.4" y="1.5" width=".62" height=".05" rx=".025" fill="rgba(75,50,28,.30)" transform="rotate(1.2 2.8 1.6)"/>
+<rect x="2.4" y="1.6" width=".44" height=".045" rx=".022" fill="rgba(75,50,28,.20)" transform="rotate(1.2 2.8 1.6)"/>
+<text x="2.4" y="1.8" font-size=".115" fill="rgba(70,48,26,.65)" transform="rotate(1.2 2.8 1.6)">색인 추적</text>
+<circle cx=".32" cy="1.8" r=".055" fill="#C9714F"/>
+<circle cx=".52" cy="1.8" r=".055" fill="#8FA98B"/>
+</g>
+<polygon points="649.5,171.8 735,221.2 735,295.2 649.5,245.9" fill="#E6D0AE" stroke="rgba(120,84,48,.18)"/>
+<polygon points="651.5,175.2 733.1,222.3 733.1,291.8 651.5,244.7" fill="#FFFDF7" />
+<polygon points="651.5,175.2 733.1,222.3 733.1,239 651.5,191.9" fill="#C9714F" />
+<g transform="matrix(32.909,19.000,0,38.000,651.5,175.2)">
+<text x=".18" y=".36" font-size=".30" font-weight="800" fill="#FFF8EA">12월</text>
+<text x="1.6" y=".35" font-size=".16" fill="#FBE6DA">2026</text>
+<text x="0.2" y=".72" font-size=".115" fill="#A28A6E" text-anchor="middle">월</text>
+<text x="0.5" y=".72" font-size=".115" fill="#A28A6E" text-anchor="middle">화</text>
+<text x="0.9" y=".72" font-size=".115" fill="#A28A6E" text-anchor="middle">수</text>
+<text x="1.2" y=".72" font-size=".115" fill="#A28A6E" text-anchor="middle">목</text>
+<text x="1.6" y=".72" font-size=".115" fill="#A28A6E" text-anchor="middle">금</text>
+<text x="1.9" y=".72" font-size=".115" fill="#A28A6E" text-anchor="middle">토</text>
+<text x="2.2" y=".72" font-size=".115" fill="#A28A6E" text-anchor="middle">일</text>
+</g>
+<text x="680.1" y="243.8" font-size="9.4" fill="#5C4A38" text-anchor="middle" font-weight="600">1</text>
+<circle cx="680.1" cy="240.6" r="8.2" fill="none" stroke="#C9714F" stroke-width="1.6" opacity=".9"/>
+<text x="691.4" y="250.3" font-size="9.4" fill="#5C4A38" text-anchor="middle" font-weight="600">2</text>
+<text x="702.8" y="256.9" font-size="9.4" fill="#5C4A38" text-anchor="middle" font-weight="600">3</text>
+<circle cx="702.8" cy="253.7" r="8.2" fill="none" stroke="#C9714F" stroke-width="1.6" opacity=".9"/>
+<circle cx="702.8" cy="253.7" r="2" fill="#C9714F"/>
+<text x="714.1" y="263.4" font-size="9.4" fill="#5C4A38" text-anchor="middle" font-weight="600">4</text>
+<text x="725.5" y="270" font-size="9.4" fill="#5C4A38" text-anchor="middle" font-weight="600">5</text>
+<text x="657.4" y="242" font-size="9.4" fill="#5C4A38" text-anchor="middle" font-weight="600">6</text>
+<text x="668.7" y="248.6" font-size="9.4" fill="#5C4A38" text-anchor="middle" font-weight="600">7</text>
+<text x="680.1" y="255.2" font-size="9.4" fill="#5C4A38" text-anchor="middle" font-weight="600">8</text>
+<circle cx="680.1" cy="252" r="8.2" fill="none" stroke="#C9714F" stroke-width="1.6" opacity=".9"/>
+<text x="691.4" y="261.7" font-size="9.4" fill="#8B7357" text-anchor="middle" font-weight="600">9</text>
+<text x="702.8" y="268.3" font-size="9.4" fill="#8B7357" text-anchor="middle" font-weight="600">10</text>
+<text x="714.1" y="274.8" font-size="9.4" fill="#8B7357" text-anchor="middle" font-weight="600">11</text>
+<text x="725.5" y="281.4" font-size="9.4" fill="#8B7357" text-anchor="middle" font-weight="600">12</text>
+<text x="657.4" y="253.4" font-size="9.4" fill="#8B7357" text-anchor="middle" font-weight="600">13</text>
+<text x="668.7" y="260" font-size="9.4" fill="#8B7357" text-anchor="middle" font-weight="600">14</text>
+<text x="680.1" y="266.6" font-size="9.4" fill="#8B7357" text-anchor="middle" font-weight="600">15</text>
+<text x="691.4" y="273.1" font-size="9.4" fill="#8B7357" text-anchor="middle" font-weight="600">16</text>
+<text x="702.8" y="279.7" font-size="9.4" fill="#8B7357" text-anchor="middle" font-weight="600">17</text>
+<text x="714.1" y="286.2" font-size="9.4" fill="#8B7357" text-anchor="middle" font-weight="600">18</text>
+<text x="725.5" y="292.8" font-size="9.4" fill="#8B7357" text-anchor="middle" font-weight="600">19</text>
+<text x="657.4" y="264.8" font-size="9.4" fill="#8B7357" text-anchor="middle" font-weight="600">20</text>
+<text x="668.7" y="271.4" font-size="9.4" fill="#8B7357" text-anchor="middle" font-weight="600">21</text>
+<text x="680.1" y="278" font-size="9.4" fill="#8B7357" text-anchor="middle" font-weight="600">22</text>
+<text x="691.4" y="284.5" font-size="9.4" fill="#8B7357" text-anchor="middle" font-weight="600">23</text>
+<text x="702.8" y="291.1" font-size="9.4" fill="#8B7357" text-anchor="middle" font-weight="600">24</text>
+<text x="714.1" y="297.6" font-size="9.4" fill="#8B7357" text-anchor="middle" font-weight="600">25</text>
+<text x="725.5" y="304.2" font-size="9.4" fill="#8B7357" text-anchor="middle" font-weight="600">26</text>
+<text x="657.4" y="276.2" font-size="9.4" fill="#8B7357" text-anchor="middle" font-weight="600">27</text>
+<text x="668.7" y="282.8" font-size="9.4" fill="#8B7357" text-anchor="middle" font-weight="600">28</text>
+<text x="680.1" y="289.4" font-size="9.4" fill="#8B7357" text-anchor="middle" font-weight="600">29</text>
+<text x="691.4" y="295.9" font-size="9.4" fill="#8B7357" text-anchor="middle" font-weight="600">30</text>
+<text x="702.8" y="302.5" font-size="9.4" fill="#8B7357" text-anchor="middle" font-weight="600">31</text>
+<ellipse cx="0" cy="0" rx="0.4" ry="0.4" fill="#F7EAD3" stroke="#C9A87C" stroke-width="3" transform="matrix(13.16,7.60,0,-15.20,764.7,231.8)"/>
+<ellipse cx="0" cy="0" rx="0.3" ry="0.3" fill="none" stroke="rgba(160,120,80,.25)" stroke-width="1" transform="matrix(13.16,7.60,0,-15.20,764.7,231.8)"/>
+<line x1="764.7" y1="219.9" x2="764.7" y2="218.1" stroke="#B79B77" stroke-width="1"/>
+<line x1="769.8" y1="224.5" x2="770.6" y2="223.4" stroke="#B79B77" stroke-width="1"/>
+<line x1="773.6" y1="231" x2="774.9" y2="230.9" stroke="#B79B77" stroke-width="1"/>
+<line x1="774.9" y1="237.7" x2="776.5" y2="238.6" stroke="#B79B77" stroke-width="1"/>
+<line x1="773.6" y1="242.9" x2="774.9" y2="244.6" stroke="#B79B77" stroke-width="1"/>
+<line x1="769.8" y1="245" x2="770.6" y2="247.1" stroke="#B79B77" stroke-width="1"/>
+<line x1="764.7" y1="243.6" x2="764.7" y2="245.5" stroke="#B79B77" stroke-width="1"/>
+<line x1="759.5" y1="239.1" x2="758.7" y2="240.2" stroke="#B79B77" stroke-width="1"/>
+<line x1="755.8" y1="232.6" x2="754.4" y2="232.7" stroke="#B79B77" stroke-width="1"/>
+<line x1="754.4" y1="225.9" x2="752.8" y2="224.9" stroke="#B79B77" stroke-width="1"/>
+<line x1="755.8" y1="220.7" x2="754.4" y2="219" stroke="#B79B77" stroke-width="1"/>
+<line x1="759.5" y1="218.6" x2="758.7" y2="216.5" stroke="#B79B77" stroke-width="1"/>
+<line x1="764.7" y1="231.8" x2="755.8" y2="229.4" stroke="#4A3A2C" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="764.7" y1="231.8" x2="764.7" y2="244.7" stroke="#8A6B4C" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="764.7" cy="231.8" r="2.6" fill="#C9714F"/>
+<polygon points="450.4,222.1 335.2,288.6 427.3,387.4 512.9,322.8" fill="url(#gBeam)" opacity=".55"/>
+<polygon points="443.8,284.8 631.4,393.1 496.5,471 308.9,362.7" fill="#F8ECD8" opacity=".9"/>
+<polygon points="443.8,284.8 631.4,393.1 496.5,471 308.9,362.7" fill="url(#gRug)" stroke="#DFC6A0" stroke-width="1.4"/>
+<polygon points="443.8,292.4 618.2,393.1 496.5,463.4 322,362.7" fill="none" stroke="#E7D2AE" stroke-width="2"/>
+<polygon points="443.8,298.1 608.3,393.1 496.5,457.7 331.9,362.7" fill="none" stroke="#EAD8B8" stroke-width="1"/>
+<line x1="308.9" y1="362.7" x2="304.9" y2="365" stroke="#E3CBA6" stroke-width="2" stroke-linecap="round"/>
+<line x1="329.9" y1="374.9" x2="326" y2="377.1" stroke="#E3CBA6" stroke-width="2" stroke-linecap="round"/>
+<line x1="351" y1="387" x2="347" y2="389.3" stroke="#E3CBA6" stroke-width="2" stroke-linecap="round"/>
+<line x1="372.1" y1="399.2" x2="368.1" y2="401.5" stroke="#E3CBA6" stroke-width="2" stroke-linecap="round"/>
+<line x1="393.1" y1="411.3" x2="389.2" y2="413.6" stroke="#E3CBA6" stroke-width="2" stroke-linecap="round"/>
+<line x1="414.2" y1="423.5" x2="410.2" y2="425.8" stroke="#E3CBA6" stroke-width="2" stroke-linecap="round"/>
+<line x1="435.2" y1="435.7" x2="431.3" y2="437.9" stroke="#E3CBA6" stroke-width="2" stroke-linecap="round"/>
+<line x1="456.3" y1="447.8" x2="452.4" y2="450.1" stroke="#E3CBA6" stroke-width="2" stroke-linecap="round"/>
+<line x1="477.4" y1="460" x2="473.4" y2="462.3" stroke="#E3CBA6" stroke-width="2" stroke-linecap="round"/>
+<g ><polygon points="465.8,207.1 363.8,266 363.8,295.6 465.8,236.7" fill="#CDA67B" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="343.4,254.2 363.8,266 363.8,295.6 343.4,283.9" fill="#DDBA92" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="445.4,195.3 465.8,207.1 363.8,266 343.4,254.2" fill="#E9D6BA" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/></g>
+<g ><polygon points="460.6,203.3 421.1,226.1 421.1,230.6 460.6,207.9" fill="#E3CDAC" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="402.7,215.4 421.1,226.1 421.1,230.6 402.7,220" fill="#EEDCBE" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="442.2,192.6 460.6,203.3 421.1,226.1 402.7,215.4" fill="#F6EAD4" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/></g>
+<g ><polygon points="417.8,228.8 388.2,245.9 388.2,249.7 417.8,232.6" fill="#E3CDAC" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="369.8,235.2 388.2,245.9 388.2,249.7 369.8,239" fill="#EEDCBE" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="399.4,218.1 417.8,228.8 388.2,245.9 369.8,235.2" fill="#FBEFD9" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/></g>
+<g ><polygon points="450.1,181.2 442.8,185.4 442.8,204.4 450.1,200.2" fill="#B25E3F" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="431.6,179 442.8,185.4 442.8,204.4 431.6,198" fill="#BE6849" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="438.9,174.8 450.1,181.2 442.8,185.4 431.6,179" fill="#C9714F" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/></g>
+<g ><polygon points="441.2,189.4 435.2,192.8 435.2,208.8 441.2,205.4" fill="#78926F" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="424.1,186.4 435.2,192.8 435.2,208.8 424.1,202.3" fill="#82997A" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="430,183 441.2,189.4 435.2,192.8 424.1,186.4" fill="#8FA98B" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/></g>
+<g ><polygon points="433.3,192.5 426.7,196.3 426.7,213.7 433.3,209.9" fill="#D3B165" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="415.5,189.8 426.7,196.3 426.7,213.7 415.5,207.3" fill="#DDBA70" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="422.1,186 433.3,192.5 426.7,196.3 415.5,189.8" fill="#E8C97F" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/></g>
+<g ><polygon points="394.8,227.6 387.5,231.8 387.5,242.4 394.8,238.2" fill="#D8BD96" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="380.3,227.6 387.5,231.8 387.5,242.4 380.3,238.2" fill="#E7D2B0" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="387.5,223.4 394.8,227.6 387.5,231.8 380.3,227.6" fill="#F4E4C8" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/></g>
+<circle cx="387.5" cy="210.9" r="10" fill="#8FA98B" opacity=".9"/>
+<circle cx="387.5" cy="213.9" r="7" fill="#A7BCA1" opacity=".9"/>
+<ellipse cx="725.2" cy="398.1" rx="40" ry="15" fill="rgba(110,76,44,.18)" filter="url(#soft)"/>
+<g ><polygon points="742.6,373.7 723.5,384.7 723.5,403.7 742.6,392.7" fill="#B98D62" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="704.4,373.7 723.5,384.7 723.5,403.7 704.4,392.7" fill="#C79C70" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="723.5,362.7 742.6,373.7 723.5,384.7 704.4,373.7" fill="#D9B287" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/></g>
+<g ><polygon points="744.6,371.1 723.5,383.2 723.5,385.9 744.6,373.7" fill="#C69B70" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="702.5,371.1 723.5,383.2 723.5,385.9 702.5,373.7" fill="#D3AB80" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="723.5,358.9 744.6,371.1 723.5,383.2 702.5,371.1" fill="#E7C69E" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/></g>
+<g class="plant">
+<path d="M 723.5 370.7 Q 716.5 340.7 709.5 330.7" stroke="#7E9A79" stroke-width="2" fill="none"/>
+<ellipse cx="709.5" cy="330.7" rx="16" ry="9.92" fill="#8FA98B" transform="rotate(-44 709.5 330.7)"/>
+<path d="M 723.5 370.7 Q 727.5 340.7 731.5 312.7" stroke="#7E9A79" stroke-width="2" fill="none"/>
+<ellipse cx="731.5" cy="312.7" rx="19" ry="11.78" fill="#7E9A79" transform="rotate(-22 731.5 312.7)"/>
+<path d="M 723.5 370.7 Q 735.5 340.7 747.5 338.7" stroke="#7E9A79" stroke-width="2" fill="none"/>
+<ellipse cx="747.5" cy="338.7" rx="13" ry="8.06" fill="#A5BA9E" transform="rotate(-6 747.5 338.7)"/>
+<path d="M 723.5 370.7 Q 708.5 340.7 693.5 344.7" stroke="#7E9A79" stroke-width="2" fill="none"/>
+<ellipse cx="693.5" cy="344.7" rx="12" ry="7.4399999999999995" fill="#9DB396" transform="rotate(-60 693.5 344.7)"/>
+</g>
+<ellipse cx="519.5" cy="361" rx="52" ry="18" fill="rgba(110,76,44,.16)" filter="url(#soft)"/>
+<g ><polygon points="553.1,271.9 546.5,275.7 546.5,323.2 553.1,319.4" fill="#8AA184" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="509.6,254.4 546.5,275.7 546.5,323.2 509.6,301.9" fill="#93AA8C" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="516.2,250.6 553.1,271.9 546.5,275.7 509.6,254.4" fill="#A3B79B" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/></g>
+<g ><polygon points="552.1,320.7 520.5,339 520.5,347.3 552.1,329.1" fill="#93AA8C" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="483.6,317.7 520.5,339 520.5,347.3 483.6,326" fill="#A6B99C" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="515.2,299.4 552.1,320.7 520.5,339 483.6,317.7" fill="#BACBAF" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/></g>
+<g ><polygon points="518.5,313.5 514.6,315.8 514.6,345.4 518.5,343.1" fill="#775B41" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="510.6,313.5 514.6,315.8 514.6,345.4 510.6,343.1" fill="#836347" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="514.6,311.2 518.5,313.5 514.6,315.8 510.6,313.5" fill="#8A6A4C" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/></g>
+<g ><polygon points="548.1,330.6 544.2,332.9 544.2,362.5 548.1,360.2" fill="#775B41" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="540.2,330.6 544.2,332.9 544.2,362.5 540.2,360.2" fill="#836347" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="544.2,328.3 548.1,330.6 544.2,332.9 540.2,330.6" fill="#8A6A4C" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/></g>
+<g ><polygon points="495.5,326.8 491.5,329.1 491.5,358.7 495.5,356.4" fill="#775B41" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="487.6,326.8 491.5,329.1 491.5,358.7 487.6,356.4" fill="#836347" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="491.5,324.5 495.5,326.8 491.5,329.1 487.6,326.8" fill="#8A6A4C" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/></g>
+<g ><polygon points="525.1,343.9 521.1,346.2 521.1,375.8 525.1,373.5" fill="#775B41" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="517.2,343.9 521.1,346.2 521.1,375.8 517.2,373.5" fill="#836347" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="521.1,341.6 525.1,343.9 521.1,346.2 517.2,343.9" fill="#8A6A4C" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/></g>
+<g class="critter" transform="translate(512.3,323.6)">
+<g class="bob">
+<path d="M -36 -14 L -36 -112 L 30 -112" fill="none" stroke="#D6B98E" stroke-width="35" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M -36 -66 L 26 -66" fill="none" stroke="#D6B98E" stroke-width="35" stroke-linecap="round"/>
+<path d="M -36 -14 L -36 -112 L 30 -112" fill="none" stroke="#F5E7C6" stroke-width="27" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M -36 -66 L 26 -66" fill="none" stroke="#F5E7C6" stroke-width="27" stroke-linecap="round"/>
+<path d="M -36 -14 L -36 -112" fill="none" stroke="#FBF2DA" stroke-width="9" stroke-linecap="round" opacity=".8"/>
+<ellipse cx="-24" cy="-4" rx="12" ry="7" fill="#F3E3BF" stroke="#D6B98E" stroke-width="2"/>
+<ellipse cx="16" cy="-4" rx="12" ry="7" fill="#F3E3BF" stroke="#D6B98E" stroke-width="2"/>
+<path d="M -40 -62 Q -55 -55 -55 -42" fill="none" stroke="#F0E0BC" stroke-width="12" stroke-linecap="round"/>
+<path d="M 28 -68 Q 43 -60 45 -47" fill="none" stroke="#F0E0BC" stroke-width="12" stroke-linecap="round"/>
+<circle cx="-55" cy="-40" r="6.5" fill="#F7EACB" stroke="#D6B98E" stroke-width="1.6"/>
+<circle cx="45" cy="-45" r="6.5" fill="#F7EACB" stroke="#D6B98E" stroke-width="1.6"/>
+<g transform="translate(0,-112)"><g class="eyes">
+<ellipse cx="-13" cy="0" rx="7.8" ry="8.4" fill="#FFFCF4"/>
+<ellipse cx="10" cy="0" rx="7.8" ry="8.4" fill="#FFFCF4"/>
+<circle cx="-12.6" cy="0" r="3.9" fill="#3D3026"/><circle cx="-11.4" cy="-1.4" r="1.3" fill="#fff"/>
+<circle cx="10.4" cy="0" r="3.9" fill="#3D3026"/><circle cx="11.6" cy="-1.4" r="1.3" fill="#fff"/>
+</g></g>
+<path d="M -4 -100 Q 0 -95.5 4 -100" fill="none" stroke="#4A3A2C" stroke-width="2.2" stroke-linecap="round"/>
+<ellipse cx="-32" cy="-101" rx="5" ry="3" fill="#E9A184" opacity=".6"/>
+<ellipse cx="27" cy="-101" rx="5" ry="3" fill="#E9A184" opacity=".6"/>
+<path d="M -35 -126 Q -3 -146 30 -126" fill="none" stroke="#C9714F" stroke-width="5" stroke-linecap="round"/>
+<rect x="-42" y="-130" width="11" height="17" rx="5.5" fill="#C9714F"/>
+<rect x="25" y="-130" width="11" height="17" rx="5.5" fill="#C9714F"/>
+<path d="M -36 -114 Q -24 -100 -10 -98" fill="none" stroke="#C9714F" stroke-width="3" stroke-linecap="round"/>
+<circle cx="-9" cy="-97.5" r="3.4" fill="#C9714F"/>
+</g></g>
+<ellipse cx="453.7" cy="393.4" rx="128" ry="42" fill="rgba(110,76,44,.20)" filter="url(#soft)"/>
+<g ><polygon points="409.6,278 404.3,281 404.3,336.5 409.6,333.4" fill="#8E6540" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="399,278 404.3,281 404.3,336.5 399,333.4" fill="#9C7148" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="404.3,274.9 409.6,278 404.3,281 399,278" fill="#A97C51" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/></g>
+<g ><polygon points="554.4,361.6 549.1,364.6 549.1,420.1 554.4,417" fill="#8E6540" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="543.8,361.6 549.1,364.6 549.1,420.1 543.8,417" fill="#9C7148" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="549.1,358.5 554.4,361.6 549.1,364.6 543.8,361.6" fill="#A97C51" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/></g>
+<g ><polygon points="366.8,302.7 361.5,305.7 361.5,361.2 366.8,358.1" fill="#8E6540" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="356.3,302.7 361.5,305.7 361.5,361.2 356.3,358.1" fill="#9C7148" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="361.5,299.6 366.8,302.7 361.5,305.7 356.3,302.7" fill="#A97C51" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/></g>
+<g ><polygon points="511.6,386.3 506.3,389.3 506.3,444.8 511.6,441.7" fill="#8E6540" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="501.1,386.3 506.3,389.3 506.3,444.8 501.1,441.7" fill="#9C7148" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="506.3,383.2 511.6,386.3 506.3,389.3 501.1,386.3" fill="#A97C51" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/></g>
+<g ><polygon points="549.1,360.8 504.7,386.5 504.7,439.7 549.1,414" fill="#C9A47B" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="471.8,367.5 504.7,386.5 504.7,439.7 471.8,420.7" fill="#D8B991" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="516.2,341.8 549.1,360.8 504.7,386.5 471.8,367.5" fill="#EBD9BE" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/></g>
+<g ><polygon points="503,413.6 502.4,414 502.4,433.8 503,433.4" fill="#DEC7A6" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="474.1,397.7 502.4,414 502.4,433.8 474.1,417.4" fill="#E8D4B6" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="474.7,397.3 503,413.6 502.4,414 474.1,397.7" fill="#F6E9D2" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/></g>
+<g ><polygon points="503,390.8 502.4,391.2 502.4,410.2 503,409.8" fill="#DEC7A6" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="474.1,374.9 502.4,391.2 502.4,410.2 474.1,393.9" fill="#E8D4B6" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="474.7,374.5 503,390.8 502.4,391.2 474.1,374.9" fill="#F6E9D2" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/></g>
+<circle cx="487.9" cy="397.7" r="3" fill="#A97C51"/>
+<circle cx="487.9" cy="416.7" r="3" fill="#A97C51"/>
+<g ><polygon points="562.3,355.5 506.3,387.8 506.3,393.1 562.3,360.8" fill="#B4855A" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="348.4,296.6 506.3,387.8 506.3,393.1 348.4,301.9" fill="#C2946A" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="404.3,264.3 562.3,355.5 506.3,387.8 348.4,296.6" fill="url(#gDesk)" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/></g>
+<g ><polygon points="562.3,360.4 506.3,392.7 506.3,394.2 562.3,361.9" fill="#8E6540" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="348.4,301.5 506.3,392.7 506.3,394.2 348.4,303" fill="#9C7148" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="404.3,269.2 562.3,360.4 506.3,392.7 348.4,301.5" fill="#A97C51" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/></g>
+<polygon points="407.6,290.5 493.2,339.9 463.5,357 378,307.6" fill="#A9B8A0" opacity=".65"/>
+<g ><polygon points="398.1,315 396.4,316 396.4,323.6 398.1,322.6" fill="#E4CBAA" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="366.8,298.9 396.4,316 396.4,323.6 366.8,306.5" fill="#F0DEBF" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="368.4,297.9 398.1,315 396.4,316 366.8,298.9" fill="#FBF1DD" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/></g>
+<g transform="matrix(32.909,19.000,0,38.000,368.9,301.0)">
+<text x="0" y=".16" font-size=".15" font-weight="800" fill="#8A6242" letter-spacing=".04">코치</text>
+</g>
+<g ><polygon points="412.5,274.7 404,279.7 404,305.5 412.5,300.6" fill="#3C342E" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="367.8,258.8 404,279.7 404,305.5 367.8,284.6" fill="#463D35" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="376.3,253.8 412.5,274.7 404,279.7 367.8,258.8" fill="#514740" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/></g>
+<g ><polygon points="392.1,293.4 386.9,296.4 386.9,298.7 392.1,295.6" fill="#332C26" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="383.6,294.5 386.9,296.4 386.9,298.7 383.6,296.8" fill="#382F29" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="388.8,291.4 392.1,293.4 386.9,296.4 383.6,294.5" fill="#3C342E" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/></g>
+<g ><polygon points="396.4,298.5 389.2,302.7 389.2,303.8 396.4,299.6" fill="#332C26" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="374.7,294.3 389.2,302.7 389.2,303.8 374.7,295.4" fill="#382F29" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="381.9,290.1 396.4,298.5 389.2,302.7 374.7,294.3" fill="#3C342E" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/></g>
+<g>
+<g transform="matrix(32.909,19.000,0,38.000,369.3,261.7)">
+<rect x="0" y="0" width="1" height="0.6" fill="url(#gScreen)"/>
+<rect x="0" y="0" width="1" height=".30" fill="#C9714F"/>
+<text x=".09" y=".22" font-size=".16" font-weight="800" fill="#FFF6E7">숙소 달력</text>
+<rect x="0.1" y="0.4" width="0.1" height="0" rx=".02" fill="#F4E6CF"/>
+<rect x="0.2" y="0.4" width="0.1" height="0" rx=".02" fill="#EFD08C"/>
+<rect x="0.3" y="0.4" width="0.1" height="0" rx=".02" fill="#EFD08C"/>
+<rect x="0.5" y="0.4" width="0.1" height="0" rx=".02" fill="#F4E6CF"/>
+<rect x="0.6" y="0.4" width="0.1" height="0" rx=".02" fill="#F4E6CF"/>
+<rect x="0.7" y="0.4" width="0.1" height="0" rx=".02" fill="#F4E6CF"/>
+<rect x="0.8" y="0.4" width="0.1" height="0" rx=".02" fill="#F4E6CF"/>
+<rect x="0.1" y="0.4" width="0.1" height="0" rx=".02" fill="#F4E6CF"/>
+<rect x="0.2" y="0.4" width="0.1" height="0" rx=".02" fill="#F4E6CF"/>
+<rect x="0.3" y="0.4" width="0.1" height="0" rx=".02" fill="#F4E6CF"/>
+<rect x="0.5" y="0.4" width="0.1" height="0" rx=".02" fill="#EFD08C"/>
+<rect x="0.6" y="0.4" width="0.1" height="0" rx=".02" fill="#CBDCC2"/>
+<rect x="0.7" y="0.4" width="0.1" height="0" rx=".02" fill="#F4E6CF"/>
+<rect x="0.8" y="0.4" width="0.1" height="0" rx=".02" fill="#F4E6CF"/>
+<rect x="0.1" y="0.5" width="0.1" height="0" rx=".02" fill="#F4E6CF"/>
+<rect x="0.2" y="0.5" width="0.1" height="0" rx=".02" fill="#F4E6CF"/>
+<rect x="0.3" y="0.5" width="0.1" height="0" rx=".02" fill="#F4E6CF"/>
+<rect x="0.5" y="0.5" width="0.1" height="0" rx=".02" fill="#F4E6CF"/>
+<rect x="0.6" y="0.5" width="0.1" height="0" rx=".02" fill="#CBDCC2"/>
+<rect x="0.7" y="0.5" width="0.1" height="0" rx=".02" fill="#F4E6CF"/>
+<rect x="0.8" y="0.5" width="0.1" height="0" rx=".02" fill="#F4E6CF"/>
+<rect x="0.1" y="0.5" width="0.1" height="0" rx=".02" fill="#F4E6CF"/>
+<rect x="0.2" y="0.5" width="0.1" height="0" rx=".02" fill="#F4E6CF"/>
+<rect x="0.3" y="0.5" width="0.1" height="0" rx=".02" fill="#F4E6CF"/>
+<rect x="0.5" y="0.5" width="0.1" height="0" rx=".02" fill="#F4E6CF"/>
+<rect x="0.6" y="0.5" width="0.1" height="0" rx=".02" fill="#F4E6CF"/>
+<rect x="0.7" y="0.5" width="0.1" height="0" rx=".02" fill="#F4E6CF"/>
+<rect x="0.8" y="0.5" width="0.1" height="0" rx=".02" fill="#F4E6CF"/>
+<polygon points="0,0 0.3,0 0.1,0.6 0,0.6" fill="#FFFFFF" opacity=".18"/>
+</g>
+</g>
+<g ><polygon points="465.2,299.8 456.6,304.8 456.6,335.9 465.2,331" fill="#3C342E" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="407.3,276.2 456.6,304.8 456.6,335.9 407.3,307.4" fill="#463D35" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="415.8,271.3 465.2,299.8 456.6,304.8 407.3,276.2" fill="#514740" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/></g>
+<g ><polygon points="438.2,320 432.9,323 432.9,325.3 438.2,322.2" fill="#332C26" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="429.6,321.1 432.9,323 432.9,325.3 429.6,323.4" fill="#382F29" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="434.9,318.1 438.2,320 432.9,323 429.6,321.1" fill="#3C342E" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/></g>
+<g ><polygon points="442.5,325.1 435.2,329.3 435.2,330.4 442.5,326.2" fill="#332C26" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="420.8,320.9 435.2,329.3 435.2,330.4 420.8,322" fill="#382F29" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="428,316.7 442.5,325.1 435.2,329.3 420.8,320.9" fill="#3C342E" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/></g>
+<g>
+<g transform="matrix(32.909,19.000,0,38.000,408.8,279.2)">
+<rect x="0" y="0" width="1.4" height="0.7" fill="url(#gScreen)"/>
+<text x=".10" y=".24" font-size=".17" font-weight="800" fill="#3B2E24">오늘 할 일</text>
+<rect x=".10" y=".31" width="1.2" height=".03" fill="#E9D7BB"/>
+<rect x=".10" y="0.5" width=".12" height=".12" rx=".03" fill="#8FA98B" stroke="#D9C7A9" stroke-width=".012"/>
+<path d="M .125 0.5 l .025 .028 l .045 -.055" fill="none" stroke="#FFFDF6" stroke-width=".03" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x=".28" y="0.5" width="0.8" height=".05" rx=".025" fill="rgba(80,58,36,.38)"/>
+<rect x=".10" y="0.7" width=".12" height=".12" rx=".03" fill="#EFE2CC" stroke="#D9C7A9" stroke-width=".012"/>
+<rect x=".28" y="0.7" width="0.6" height=".05" rx=".025" fill="rgba(80,58,36,.38)"/>
+<rect x=".10" y="1" width=".12" height=".12" rx=".03" fill="#EFE2CC" stroke="#D9C7A9" stroke-width=".012"/>
+<rect x=".28" y="1" width="0.6" height=".05" rx=".025" fill="rgba(80,58,36,.38)"/>
+<rect x=".10" y="0.6" width="1.2" height=".06" rx=".03" fill="#EFE2CC"/>
+<rect x=".10" y="0.6" width="0.5" height=".06" rx=".03" fill="#8FA98B"/>
+<polygon points="0,0 0.5,0 0.1,0.7 0,0.7" fill="#FFFFFF" opacity=".18"/>
+</g>
+</g>
+<g ><polygon points="504.7,327.9 496.1,332.9 496.1,358.7 504.7,353.8" fill="#3C342E" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="459.9,312 496.1,332.9 496.1,358.7 459.9,337.8" fill="#463D35" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="468.5,307 504.7,327.9 496.1,332.9 459.9,312" fill="#514740" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/></g>
+<g ><polygon points="484.3,346.6 479,349.6 479,351.9 484.3,348.8" fill="#332C26" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="475.7,347.7 479,349.6 479,351.9 475.7,350" fill="#382F29" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="481,344.7 484.3,346.6 479,349.6 475.7,347.7" fill="#3C342E" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/></g>
+<g ><polygon points="488.6,351.7 481.3,355.9 481.3,357 488.6,352.8" fill="#332C26" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="466.8,347.5 481.3,355.9 481.3,357 466.8,348.6" fill="#382F29" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="474.1,343.3 488.6,351.7 481.3,355.9 466.8,347.5" fill="#3C342E" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/></g>
+<g>
+<g transform="matrix(32.909,19.000,0,38.000,461.4,314.9)">
+<rect x="0" y="0" width="1" height="0.6" fill="url(#gScreen)"/>
+<text x=".10" y=".24" font-size=".17" font-weight="800" fill="#3B2E24">블로그</text>
+<rect x="0.1" y="0.3" width=".08" height="0.2" rx=".02" fill="#E3C08D"/>
+<rect x="0.3" y="0.2" width=".08" height="0.3" rx=".02" fill="#E3C08D"/>
+<rect x="0.4" y="0.3" width=".08" height="0.2" rx=".02" fill="#E3C08D"/>
+<rect x="0.5" y="0.1" width=".08" height="0.3" rx=".02" fill="#E3C08D"/>
+<rect x="0.7" y="0.2" width=".08" height="0.3" rx=".02" fill="#E3C08D"/>
+<rect x="0.8" y="0.1" width=".08" height="0.4" rx=".02" fill="#C9714F"/>
+<polygon points="0,0 0.4,0 0.1,0.6 0,0.6" fill="#FFFFFF" opacity=".18"/>
+</g>
+</g>
+<g ><polygon points="507.3,359.5 498.1,364.8 498.1,374.7 507.3,369.3" fill="#DCC3A0" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="488.9,359.5 498.1,364.8 498.1,374.7 488.9,369.3" fill="#EBD8BA" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="498.1,354.2 507.3,359.5 498.1,364.8 488.9,359.5" fill="#FBF1DE" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/></g>
+<ellipse cx="498.1" cy="358.7" rx="4.2" ry="2.2" fill="#C99B6C"/>
+<g class="steam" stroke="#C9B49A" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".75">
+<path d="M 498.1 354.5 q 6 -9 0 -18 q -6 -9 0 -18" style="animation-delay:0.0s"/>
+<path d="M 500.4 355.9 q 6 -9 0 -18 q -6 -9 0 -18" style="animation-delay:0.6s"/>
+<path d="M 502.7 357.2 q 6 -9 0 -18 q -6 -9 0 -18" style="animation-delay:1.2s"/>
+</g>
+<g ><polygon points="414.2,269.6 404.3,275.3 404.3,285.2 414.2,279.5" fill="#C79B6B" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="394.4,269.6 404.3,275.3 404.3,285.2 394.4,279.5" fill="#D7B187" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="404.3,263.9 414.2,269.6 404.3,275.3 394.4,269.6" fill="#E9CFA9" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/></g>
+<g class="plant">
+<path d="M 404.3 268.5 Q 401.9 254.5 398.3 248.5" stroke="#7E9A79" stroke-width="1.6" fill="none"/>
+<ellipse cx="398.3" cy="248.5" rx="8" ry="4.8" fill="#8FA98B"/>
+<path d="M 404.3 268.5 Q 407.1 254.5 411.3 241.5" stroke="#7E9A79" stroke-width="1.6" fill="none"/>
+<ellipse cx="411.3" cy="241.5" rx="10" ry="6.0" fill="#7E9A79"/>
+<path d="M 404.3 268.5 Q 409.1 254.5 416.3 255.5" stroke="#7E9A79" stroke-width="1.6" fill="none"/>
+<ellipse cx="416.3" cy="255.5" rx="7" ry="4.2" fill="#A5BA9E"/>
+</g>
+<g ><polygon points="516.9,333.1 507,338.8 507,340.7 516.9,335" fill="#DCC3A0" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="486.6,327 507,338.8 507,340.7 486.6,328.9" fill="#EAD6B6" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="496.5,321.3 516.9,333.1 507,338.8 486.6,327" fill="#F7EBD4" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/></g>
+<g ><polygon points="514.6,332.1 506,337.1 506,338.6 514.6,333.6" fill="#B25E3F" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="487.9,326.6 506,337.1 506,338.6 487.9,328.1" fill="#BE6849" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="496.5,321.7 514.6,332.1 506,337.1 487.9,326.6" fill="#C9714F" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/></g>
+<g ><polygon points="510.6,330.2 503.4,334.4 503.4,335.9 510.6,331.7" fill="#78926F" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="486.9,324.9 503.4,334.4 503.4,335.9 486.9,326.4" fill="#82997A" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="494.2,320.7 510.6,330.2 503.4,334.4 486.9,324.9" fill="#8FA98B" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/></g>
+<ellipse cx="540.2" cy="326.4" rx="90" ry="80" fill="url(#gLamp)" class="lampglow"/>
+<g ><polygon points="551.4,359.5 540.2,365.9 540.2,367.8 551.4,361.4" fill="#3B322A" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="529,359.5 540.2,365.9 540.2,367.8 529,361.4" fill="#433930" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="540.2,353 551.4,359.5 540.2,365.9 529,359.5" fill="#4A3F35" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/></g>
+<line x1="540.2" y1="359.5" x2="540.2" y2="329.8" stroke="#4A3F35" stroke-width="4" stroke-linecap="round"/>
+<path d="M 540.2 320.3 L 559.3 331.3 L 541.5 329.4 L 527.7 321.5 Z" fill="#E3A15F" opacity=".95"/>
+<ellipse cx="542.2" cy="321.9" rx="13" ry="6" fill="#FFE1A6" opacity=".9"/>
+<ellipse cx="274.3" cy="382.9" rx="60" ry="22" fill="rgba(110,76,44,.18)" filter="url(#soft)"/>
+<g ><polygon points="313.8,353 285.8,369.2 285.8,391.2 313.8,375" fill="#B98F63" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="254.6,351.1 285.8,369.2 285.8,391.2 254.6,373.1" fill="#C79C70" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="282.5,335 313.8,353 285.8,369.2 254.6,351.1" fill="#D9B183" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/></g>
+<g ><polygon points="272.3,348.8 257.5,357.4 257.5,363.5 272.3,354.9" fill="#D9C3A2" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="256.5,356.8 257.5,357.4 257.5,363.5 256.5,362.9" fill="#E6D2B4" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="271.4,348.3 272.3,348.8 257.5,357.4 256.5,356.8" fill="#EFE0C8" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/></g>
+<g ><polygon points="301.3,363.3 300,364 300,370.1 301.3,369.4" fill="#D9C3A2" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="271.4,347.5 300,364 300,370.1 271.4,353.6" fill="#E6D2B4" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="272.7,346.7 301.3,363.3 300,364 271.4,347.5" fill="#EFE0C8" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/></g>
+<g ><polygon points="314.5,331 294.1,342.8 294.1,359.5 314.5,347.7" fill="#C49A6E" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="271,329.5 294.1,342.8 294.1,359.5 271,346.2" fill="#D1A87C" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="291.4,317.7 314.5,331 294.1,342.8 271,329.5" fill="#E3BC90" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/></g>
+<g ><polygon points="314.5,346.9 294.1,358.7 294.1,359.5 314.5,347.7" fill="#D2AC80" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="271,345.4 294.1,358.7 294.1,359.5 271,346.2" fill="#DEBC94" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/><polygon points="291.4,333.6 314.5,346.9 294.1,358.7 271,345.4" fill="#EBCBA3" stroke="rgba(86,58,34,.16)" stroke-width=".8" stroke-linejoin="round"/></g>
+<line x1="302.9" y1="328.9" x2="282.5" y2="340.7" stroke="#C9A47B" stroke-width="5"/>
+<text x="302.6" y="335.9" font-size="9" fill="#8A6A48" text-anchor="middle" transform="matrix(0.866,0.500,0,1,0,0)">부업</text>
+<g class="motes" pointer-events="none">
+<circle cx="300" cy="240" r="2.2" fill="#FFF6DE" opacity=".7" style="animation-delay:0.0s"/>
+<circle cx="610" cy="300" r="1.8" fill="#FFF6DE" opacity=".7" style="animation-delay:0.9s"/>
+<circle cx="700" cy="380" r="2.6" fill="#FFF6DE" opacity=".7" style="animation-delay:1.8s"/>
+<circle cx="420" cy="470" r="1.8" fill="#FFF6DE" opacity=".7" style="animation-delay:2.7s"/>
+<circle cx="540" cy="210" r="1.6" fill="#FFF6DE" opacity=".7" style="animation-delay:3.6s"/>
+<circle cx="250" cy="420" r="2.0" fill="#FFF6DE" opacity=".7" style="animation-delay:4.5s"/>
+</g>
+<rect x="60" y="4" width="840" height="626" fill="url(#gVig)" pointer-events="none"/>
+</g>
+<g class="hs" data-goto="stay" tabindex="0" role="button" aria-label="숙소 달력 탭으로 이동"><title>숙소 달력 탭으로 이동</title><ellipse class="halo" cx="420" cy="300" rx="120" ry="62" fill="#FFE0A8" opacity="0" filter="url(#glow)"/><circle cx="365" cy="240" r="12.5" fill="#3B2E24" stroke="#FFF8E8" stroke-width="2.5"/><text x="365" y="244.4" text-anchor="middle" font-size="12.5" font-weight="800" fill="#FFF6E4">1</text><g class="tip" transform="translate(420,300)" opacity="0"><rect x="-52" y="-16" width="104" height="26" rx="13" fill="#3B2E24"/><text x="0" y="2" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFF6E4">숙소 달력</text></g></g>
+<g class="hs" data-goto="hustle" tabindex="0" role="button" aria-label="부업 보드 탭으로 이동"><title>부업 보드 탭으로 이동</title><ellipse class="halo" cx="560" cy="170" rx="100" ry="66" fill="#FFE0A8" opacity="0" filter="url(#glow)"/><circle cx="562" cy="96" r="12.5" fill="#3B2E24" stroke="#FFF8E8" stroke-width="2.5"/><text x="562" y="100.4" text-anchor="middle" font-size="12.5" font-weight="800" fill="#FFF6E4">2</text><g class="tip" transform="translate(560,66)" opacity="0"><rect x="-52" y="-16" width="104" height="26" rx="13" fill="#3B2E24"/><text x="0" y="2" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFF6E4">부업 보드</text></g></g>
+<g class="hs" data-goto="todo" tabindex="0" role="button" aria-label="12월 일정 탭으로 이동"><title>12월 일정 탭으로 이동</title><ellipse class="halo" cx="700" cy="240" rx="62" ry="62" fill="#FFE0A8" opacity="0" filter="url(#glow)"/><circle cx="692" cy="174" r="12.5" fill="#3B2E24" stroke="#FFF8E8" stroke-width="2.5"/><text x="692" y="178.4" text-anchor="middle" font-size="12.5" font-weight="800" fill="#FFF6E4">3</text><g class="tip" transform="translate(700,146)" opacity="0"><rect x="-52" y="-16" width="104" height="26" rx="13" fill="#3B2E24"/><text x="0" y="2" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFF6E4">12월 일정</text></g></g>
+</svg>
+      </div>
+      <div class="legend" aria-label="일러스트 바로가기">
+        <button class="legend-btn" type="button" data-goto="stay"><span class="num">1</span>숙소 달력</button>
+        <button class="legend-btn" type="button" data-goto="hustle"><span class="num">2</span>부업 보드</button>
+        <button class="legend-btn" type="button" data-goto="todo"><span class="num">3</span>12월 일정</button>
+      </div>
+      <div class="coach-note">
+        <span class="mini" aria-hidden="true">ㅋ</span>
+        <p><b>코치 한마디</b> — 12:00 퇴실, 15:00 입실이라 청소는 3시간 안에 끝내면 돼요. 오늘은 <b>12/3 18:02 체크인 안내</b> 답변이 제일 급해요.</p>
+      </div>
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="비서실 섹션">
+      <button class="tab" type="button" role="tab" data-tab="all" aria-selected="true" aria-controls="panel-stay panel-hustle panel-todo"><span class="em">🗂️</span>전체 보기</button>
+      <button class="tab" type="button" role="tab" data-tab="stay" aria-selected="false" aria-controls="panel-stay"><span class="em">🏠</span>숙소</button>
+      <button class="tab" type="button" role="tab" data-tab="hustle" aria-selected="false" aria-controls="panel-hustle"><span class="em">💼</span>부업·체험단</button>
+      <button class="tab" type="button" role="tab" data-tab="todo" aria-selected="false" aria-controls="panel-todo"><span class="em">📋</span>할 일·일정</button>
+    </nav>
+
+    <div class="panels">
+      <!-- ================= STAY ================= -->
+      <section class="panel is-active" id="panel-stay" data-section="stay" aria-label="Dream Story 호스팅">
+        <div class="sec-head">
+          <span class="sec-ico" aria-hidden="true">🏠</span>
+          <div>
+            <h2>Dream Story 호스팅</h2>
+            <p>인천 부평 · 독채 · 오늘 턴 1건</p>
+          </div>
+          <span class="chip terra">12/1 화</span>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <div class="card-top">
+              <h3><span class="ico">🧹</span>오늘의 턴</h3>
+              <span class="chip butter">청소 3시간</span>
+            </div>
+            <ol class="timeline">
+              <li>
+                <span class="t">12:00</span>
+                <div class="body">
+                  <b>수* 님 퇴실</b>
+                  <p>체크아웃 · 바로 청소 시작</p>
+                </div>
+              </li>
+              <li class="mid">
+                <span class="t">12:00–15:00</span>
+                <div class="body">
+                  <b>청소 턴</b>
+                  <p>침구 · 욕실 · 주방 · 비품 채우기</p>
+                  <div class="clean-bar" aria-hidden="true"><i></i></div>
+                </div>
+              </li>
+              <li class="end">
+                <span class="t">15:00</span>
+                <div class="body">
+                  <b>Sim* 님 입실</b>
+                  <p>체크인 안내 · 15시 전 준비 완료</p>
+                </div>
+              </li>
+            </ol>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h3><span class="ico">🗓️</span>이번 주 캘린더</h3>
+              <span class="chip">5턴 연속</span>
+            </div>
+            <div class="week">
+              <div class="day today turn"><span class="d">12.1 화</span><span class="g">수* → Sim*</span><span class="k">오늘 · 턴</span></div>
+              <div class="day turn"><span class="d">12.2 수</span><span class="g">Sim* → 승*</span><span class="k">턴</span></div>
+              <div class="day turn"><span class="d">12.3 목</span><span class="g">승* → 무*</span><span class="k">턴 · 18:02</span></div>
+              <div class="day turn"><span class="d">12.4 금</span><span class="g">무* → 윤*</span><span class="k">턴</span></div>
+              <div class="day turn"><span class="d">12.5 토</span><span class="g">윤* → 田*</span><span class="k">턴</span></div>
+              <div class="day"><span class="d">12.6 일</span><span class="g">田*</span><span class="k">숙박</span></div>
+              <div class="day"><span class="d">12.7 월</span><span class="g">田*</span><span class="k">숙박</span></div>
+              <div class="day empty"><span class="d">12.8 화</span><span class="g">공실</span><span class="k">비움</span></div>
+            </div>
+            <p class="hint"><b>12/1~12/5</b> 1박 연속 5턴 · <b>12/8(화)</b> 하루만 공실이에요. 게스트 이름은 공개 페이지라 가렸어요.</p>
+          </article>
+
+          <article class="card wide">
+            <div class="card-top">
+              <h3><span class="ico">🔔</span>확인 필요</h3>
+              <span class="chip terra">2건 대기</span>
+            </div>
+            <ul class="plain">
+              <li>
+                <span class="prio">답변</span>
+                <div class="txt">
+                  <b>12/3 18:02 예약된 체크인 안내</b>
+                  <p>빠른 답변 '검토하기' 가 대기 중이에요. 문구 확인 후 보내면 돼요.</p>
+                </div>
+                <span class="due">12/3</span>
+              </li>
+              <li>
+                <span class="prio butter">후기</span>
+                <div class="txt">
+                  <b>8월 3점 후기 공개 답글</b>
+                  <p>공개 답글을 남길지 여부만 정하면 돼요. 초안은 바로 만들 수 있어요.</p>
+                </div>
+                <span class="due">대기</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================= HUSTLE ================= -->
+      <section class="panel is-active" id="panel-hustle" data-section="hustle" aria-label="부업 파이프라인">
+        <div class="sec-head">
+          <span class="sec-ico" aria-hidden="true">💼</span>
+          <div>
+            <h2>부업 파이프라인</h2>
+            <p>돌아가는 3개 채널 + 체험단 현황</p>
+          </div>
+          <span class="chip sage">1호 판매 중</span>
+        </div>
+
+        <div class="grid">
+          <article class="card feature">
+            <div class="card-top">
+              <h3><span class="ico">🛠️</span>크몽 · 티즈워크</h3>
+              <span class="badge-live"><i></i>판매 개시</span>
+            </div>
+            <div class="gig">
+              <b>1호 상품 심사 통과</b>
+              <span class="no">#883506</span>
+            </div>
+            <p class="gig-sub">드디어 판매가 시작됐어요. 첫 주문이 들어오면 알림으로 챙길게요.</p>
+            <a class="btn" href="https://kmong.com/gig/883506" target="_blank" rel="noopener noreferrer">상품 페이지 열기 <span class="arw">↗</span></a>
+            <ul class="rows">
+              <li><span class="b">📄</span>포트폴리오 <b>342795</b> 승인 추적 중</li>
+              <li><span class="b">🧩</span>엑셀 · PPT 상품 2종 추가 등록 대기</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h3><span class="ico">🎬</span>에이블리 릴스</h3>
+              <span class="chip sage">22호</span>
+            </div>
+            <ul class="steps">
+              <li><span class="dot">✓</span><span><b>22호까지 제작·전달 완료</b> — 이번엔 무스탕 5종</span></li>
+              <li><span class="dot">✓</span><span>해시태그 <b>5개 제한</b> 반영</span></li>
+              <li><span class="dot now">!</span><span>크리에이터 링크 교체 후 <b>업로드 대기</b></span></li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h3><span class="ico">✍️</span>블로그 · 애드포스트</h3>
+              <span class="chip butter">D-7</span>
+            </div>
+            <ul class="steps">
+              <li><span class="dot">✓</span><span><b>12/1 미디어 심사 신청 완료</b> → 12/8 결과 예정</span></li>
+              <li><span class="dot">✓</span><span>우나 실사 테스트 글 발행 완료</span></li>
+              <li><span class="dot now">!</span><span>11/23 이후 <b>색인 추적 중</b></span></li>
+            </ul>
+          </article>
+
+          <article class="card wide">
+            <div class="card-top">
+              <h3><span class="ico">🎁</span>체험단 현황</h3>
+              <span class="chip">선정 3 · 신청 7 · 오늘 마감</span>
+            </div>
+            <div class="trials">
+              <div class="tgroup">
+                <h4>선정 · 진행 중 <span class="n">3</span></h4>
+                <div class="titem">
+                  <div class="nm"><b>위유 · 코엑스 소싱인마켓 전시회</b><span>[기자단] · 원고료 5,000원</span></div>
+                  <span class="dday">12/8</span>
+                </div>
+                <div class="titem">
+                  <div class="nm"><b>위유 · 루미 항동점</b><span>방문형</span></div>
+                  <span class="dday">12/16</span>
+                </div>
+                <div class="titem">
+                  <div class="nm"><b>디너의여왕 · 오렌바버샵</b><span>마감 임박</span></div>
+                  <span class="dday soon">12/4</span>
+                </div>
+              </div>
+
+              <div class="tgroup">
+                <h4>신청 완료 <span class="n">7</span></h4>
+                <div class="titem"><div class="nm"><b>디너의여왕</b><span>락락한상 · 노블레스 다이브</span></div><span class="dday wait">대기</span></div>
+                <div class="titem"><div class="nm"><b>리뷰노트</b><span>온샘코리아 · 신비면옥 · 프루베이</span></div><span class="dday wait">대기</span></div>
+                <div class="titem"><div class="nm"><b>미블</b><span>스쿨하우스 · 홈즈앤루팡</span></div><span class="dday wait">대기</span></div>
+              </div>
+
+              <div class="tgroup">
+                <h4>오늘(12/1) 마감 <span class="n">2+</span></h4>
+                <div class="titem">
+                  <div class="nm"><b>글로우픽 어워드 럭키드로우</b><span>뷰티 · 응모형</span></div>
+                  <span class="dday today">오늘</span>
+                </div>
+                <div class="titem">
+                  <div class="nm"><b>디웨더 에센셜 키트</b><span>뷰티 · 무료배송형</span></div>
+                  <span class="dday today">오늘</span>
+                </div>
+                <div class="titem">
+                  <div class="nm"><b>그 외 뷰티 체험단</b><span>오늘 마감분 한 번 더 확인</span></div>
+                  <span class="dday soon">확인</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================= TODO ================= -->
+      <section class="panel is-active" id="panel-todo" data-section="todo" aria-label="할 일과 개인 일정">
+        <div class="sec-head">
+          <span class="sec-ico" aria-hidden="true">📋</span>
+          <div>
+            <h2>할 일 &amp; 개인 일정</h2>
+            <p>체크하면 이 기기에 저장돼요</p>
+          </div>
+          <span class="chip" data-progress-chip>0/6</span>
+        </div>
+
+        <article class="card">
+          <div class="todo-top">
+            <div class="ring" data-ring aria-hidden="true"><span>0/6</span></div>
+            <div class="t-txt">
+              <h3>오늘의 체크리스트</h3>
+              <p data-progress-label>6개 남았어요</p>
+            </div>
+            <button class="reset" type="button" data-reset style="margin-left:auto">↺ 초기화</button>
+          </div>
+          <div class="progressbar" aria-hidden="true"><i data-bar></i></div>
+
+          <div class="tasks">
+            <label class="task" data-task="t1">
+              <input type="checkbox" id="t1">
+              <span class="box" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.4l3.3 3.2L13 4.6" stroke="#FFFDF6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="task-body">
+                <span class="task-title">위유 코엑스 소싱인마켓 기자단 원고 작성</span>
+                <span class="task-meta"><span class="tag t-terra">체험단</span><span class="due-t">~12/8 · D-7</span></span>
+              </span>
+            </label>
+
+            <label class="task" data-task="t2">
+              <input type="checkbox" id="t2">
+              <span class="box" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.4l3.3 3.2L13 4.6" stroke="#FFFDF6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="task-body">
+                <span class="task-title">에이블리 릴스 크리에이터 링크 교체 후 업로드</span>
+                <span class="task-meta"><span class="tag t-sage">부업</span><span class="due-t">22호 · 오늘</span></span>
+              </span>
+            </label>
+
+            <label class="task" data-task="t3">
+              <input type="checkbox" id="t3">
+              <span class="box" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.4l3.3 3.2L13 4.6" stroke="#FFFDF6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="task-body">
+                <span class="task-title">크몽 엑셀·PPT 상품 2종 추가 등록 여부 결정</span>
+                <span class="task-meta"><span class="tag t-butter">크몽</span><span class="due-t">이번 주</span></span>
+              </span>
+            </label>
+
+            <label class="task" data-task="t4">
+              <input type="checkbox" id="t4">
+              <span class="box" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.4l3.3 3.2L13 4.6" stroke="#FFFDF6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="task-body">
+                <span class="task-title">절세·분산 계좌(ISA 등) 운용 방식 결정</span>
+                <span class="task-meta"><span class="tag t-plum">재테크</span><span class="due-t">계좌 세팅 대기</span></span>
+              </span>
+            </label>
+
+            <label class="task" data-task="t5">
+              <input type="checkbox" id="t5">
+              <span class="box" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.4l3.3 3.2L13 4.6" stroke="#FFFDF6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="task-body">
+                <span class="task-title">모발이식 회복 관리 — 19일차</span>
+                <span class="task-meta"><span class="tag">건강</span><span class="due-t">12/12까지 사우나 · 격한 운동 · 다운펌 자제</span></span>
+              </span>
+            </label>
+
+            <label class="task" data-task="t6">
+              <input type="checkbox" id="t6">
+              <span class="box" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.4l3.3 3.2L13 4.6" stroke="#FFFDF6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="task-body">
+                <span class="task-title">노란우산공제 · 희망장려금 1회차 출금 확인</span>
+                <span class="task-meta"><span class="tag t-sage">지원금</span><span class="due-t">확인 대기</span></span>
+              </span>
+            </label>
+          </div>
+
+          <p class="local-note"><span aria-hidden="true">🔒</span>체크 상태는 이 브라우저에만 저장돼요 (localStorage).</p>
+        </article>
+      </section>
+    </div>
+
+    <footer class="foot">
+      <p>코치가 매일 아침 정리해요 · 2026.12.01 08:30 기준<br>공개용 페이지라 연락처 · 주소 · 금액 같은 개인정보는 담지 않았어요.</p>
+      <span class="seal">ㅋ COACH · PICKLE OFFICE</span>
+    </footer>
+  </main>
+</div>
+
+<div class="toast" role="status" aria-live="polite" data-toast>체크리스트를 처음 상태로 되돌렸어요</div>
+
+<script>
+(function(){
+  "use strict";
+  var doc = document;
+  var bar = doc.querySelector('.statusbar');
+  var tabs = Array.prototype.slice.call(doc.querySelectorAll('.tab'));
+  var panels = Array.prototype.slice.call(doc.querySelectorAll('.panel'));
+
+  function syncBar(){
+    if(bar){ doc.documentElement.style.setProperty('--bar', bar.offsetHeight + 'px'); }
+  }
+  syncBar();
+  window.addEventListener('resize', syncBar);
+  window.addEventListener('orientationchange', function(){ setTimeout(syncBar, 120); });
+  if(window.visualViewport){ window.visualViewport.addEventListener('resize', syncBar); }
+
+  function show(id, scroll){
+    tabs.forEach(function(t){ t.setAttribute('aria-selected', String(t.getAttribute('data-tab') === id)); });
+    panels.forEach(function(p){ p.classList.toggle('is-active', id === 'all' || p.getAttribute('data-section') === id); });
+    if(scroll){
+      var nav = doc.querySelector('.tabs');
+      var top = nav.getBoundingClientRect().top + window.pageYOffset - (bar ? bar.offsetHeight : 0) - 8;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    }
+  }
+
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){ show(t.getAttribute('data-tab'), false); });
+  });
+
+  Array.prototype.forEach.call(doc.querySelectorAll('[data-goto]'), function(el){
+    el.addEventListener('click', function(ev){
+      ev.preventDefault();
+      show(el.getAttribute('data-goto'), true);
+    });
+    if(el.classList.contains('hs')){
+      el.addEventListener('keydown', function(ev){
+        if(ev.key === 'Enter' || ev.key === ' ' || ev.key === 'Spacebar'){
+          ev.preventDefault();
+          show(el.getAttribute('data-goto'), true);
+        }
+      });
+    }
+  });
+
+  /* checklist */
+  var KEY = 'coach-office:tasks:v1';
+  var inputs = Array.prototype.slice.call(doc.querySelectorAll('.task input'));
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e){ saved = {}; }
+
+  inputs.forEach(function(input){
+    var card = input.closest('.task');
+    if(saved[input.id]){ input.checked = true; }
+    if(card){ card.classList.toggle('done', input.checked); }
+    input.addEventListener('change', function(){
+      if(card){ card.classList.toggle('done', input.checked); }
+      persist();
+      update();
+    });
+  });
+
+  function persist(){
+    var out = {};
+    inputs.forEach(function(i){ if(i.checked){ out[i.id] = 1; } });
+    try { localStorage.setItem(KEY, JSON.stringify(out)); } catch(e){}
+  }
+
+  function update(){
+    var total = inputs.length || 1;
+    var done = inputs.filter(function(i){ return i.checked; }).length;
+    var pct = Math.round(done / total * 100);
+    Array.prototype.forEach.call(doc.querySelectorAll('[data-ring]'), function(r){
+      r.style.setProperty('--p', pct);
+      var s = r.querySelector('span');
+      if(s){ s.textContent = done + '/' + total; }
+    });
+    var barEl = doc.querySelector('[data-bar]');
+    if(barEl){ barEl.style.width = pct + '%'; }
+    Array.prototype.forEach.call(doc.querySelectorAll('[data-progress-chip]'), function(c){ c.textContent = done + '/' + total; });
+    var label = doc.querySelector('[data-progress-label]');
+    if(label){
+      label.textContent = done === total ? '오늘 할 일 끝! 🎉' : (total - done) + '개 남았어요';
+    }
+  }
+
+  var resetBtn = doc.querySelector('[data-reset]');
+  var toast = doc.querySelector('[data-toast]');
+  var toastTimer = null;
+
+  function toastMsg(msg){
+    if(!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  if(resetBtn){
+    resetBtn.addEventListener('click', function(){
+      inputs.forEach(function(i){
+        i.checked = false;
+        var c = i.closest('.task');
+        if(c){ c.classList.remove('done'); }
+      });
+      persist();
+      update();
+      toastMsg('체크리스트를 처음 상태로 되돌렸어요');
+    });
+  }
+
+  update();
+
+  /* hero parallax (pointer devices only, very subtle) */
+  var room = doc.querySelector('.room');
+  var hero = doc.querySelector('.hero');
+  if(room && hero && window.matchMedia('(hover:hover) and (min-width:900px)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    hero.addEventListener('mousemove', function(ev){
+      var r = hero.getBoundingClientRect();
+      var dx = (ev.clientX - r.left) / r.width - .5;
+      var dy = (ev.clientY - r.top) / r.height - .5;
+      room.style.transform = 'translate(' + (dx * 6).toFixed(1) + 'px,' + (dy * 4).toFixed(1) + 'px)';
+      room.style.transition = 'transform .25s ease-out';
+    });
+    hero.addEventListener('mouseleave', function(){
+      room.style.transform = '';
+    });
+  }
+})();
+</script>
+</body>
+</html>
