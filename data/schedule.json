@@ -11,7 +11,7 @@
     "max_guests": 8
   },
   "meta": {
-    "last_updated": "2026-11-23T11:22:00+09:00",
+    "last_updated": "2026-12-10T06:40:00+09:00",
     "updated_by": "코치 (Pickle)",
     "pin": "0352",
     "pin_hint": "호스트 안내 4자리",
@@ -239,6 +239,24 @@
     },
     {
       "id": "",
+      "guest": "세*",
+      "checkin": "2026-12-09",
+      "checkin_time": "15:00",
+      "checkout": "2026-12-10",
+      "checkout_time": "12:00",
+      "nights": 1,
+      "adults": 3,
+      "children": 0,
+      "infants": 0,
+      "guests_display": 3,
+      "pets": [],
+      "ops_notes": [
+        "1박 — 12/10 12:00 퇴실, 오늘 밤은 공실"
+      ],
+      "host_notes": []
+    },
+    {
+      "id": "",
       "guest": "지*",
       "checkin": "2026-12-11",
       "checkin_time": "15:00",
@@ -273,6 +291,42 @@
     },
     {
       "id": "",
+      "guest": "소*",
+      "checkin": "2026-12-13",
+      "checkin_time": "15:00",
+      "checkout": "2026-12-14",
+      "checkout_time": "12:00",
+      "nights": 1,
+      "adults": 7,
+      "children": 0,
+      "infants": 0,
+      "guests_display": 7,
+      "pets": [],
+      "ops_notes": [
+        "7인 단체 — 침구 4세트·수건 풀세팅"
+      ],
+      "host_notes": []
+    },
+    {
+      "id": "",
+      "guest": "전*",
+      "checkin": "2026-12-14",
+      "checkin_time": "15:00",
+      "checkout": "2026-12-15",
+      "checkout_time": "12:00",
+      "nights": 1,
+      "adults": 7,
+      "children": 0,
+      "infants": 0,
+      "guests_display": 7,
+      "pets": [],
+      "ops_notes": [
+        "7인 단체 — 침구 4세트·수건 풀세팅"
+      ],
+      "host_notes": []
+    },
+    {
+      "id": "",
       "guest": "준*",
       "checkin": "2026-12-15",
       "checkin_time": "15:00",
@@ -289,18 +343,38 @@
     },
     {
       "id": "",
+      "guest": "지*",
+      "checkin": "2026-12-16",
+      "checkin_time": "15:00",
+      "checkout": "2026-12-17",
+      "checkout_time": "12:00",
+      "nights": 1,
+      "adults": 5,
+      "children": 0,
+      "infants": 0,
+      "guests_display": 5,
+      "pets": [],
+      "ops_notes": [
+        "5인 — 침구 3세트·수건 넉넉히",
+        "12/17 밤 공실"
+      ],
+      "host_notes": []
+    },
+    {
+      "id": "",
       "guest": "다*",
       "checkin": "2026-12-18",
       "checkin_time": "15:00",
       "checkout": "2026-12-20",
       "checkout_time": "12:00",
       "nights": 2,
-      "adults": 6,
+      "adults": 8,
       "children": 0,
       "infants": 0,
-      "guests_display": 6,
+      "guests_display": 8,
       "pets": [],
       "ops_notes": [
+        "8인 대인원 — 침구 4세트·수건 풀세팅",
         "2박 숙박"
       ],
       "host_notes": []
@@ -320,6 +394,24 @@
       "pets": [],
       "ops_notes": [
         "2박 숙박"
+      ],
+      "host_notes": []
+    },
+    {
+      "id": "",
+      "guest": "영*",
+      "checkin": "2026-12-22",
+      "checkin_time": "15:00",
+      "checkout": "2026-12-23",
+      "checkout_time": "12:00",
+      "nights": 1,
+      "adults": 4,
+      "children": 0,
+      "infants": 0,
+      "guests_display": 4,
+      "pets": [],
+      "ops_notes": [
+        "취소 후 재예약 완료된 건"
       ],
       "host_notes": []
     },
@@ -393,6 +485,60 @@
       "pets": [],
       "ops_notes": [
         "7인 단체 — 침구 4세트·수건 풀세팅"
+      ],
+      "host_notes": []
+    },
+    {
+      "id": "",
+      "guest": "수*",
+      "checkin": "2026-12-28",
+      "checkin_time": "15:00",
+      "checkout": "2026-12-29",
+      "checkout_time": "12:00",
+      "nights": 1,
+      "adults": 5,
+      "children": 0,
+      "infants": 0,
+      "guests_display": 5,
+      "pets": [],
+      "ops_notes": [
+        "5인 — 침구 3세트·수건 넉넉히"
+      ],
+      "host_notes": []
+    },
+    {
+      "id": "",
+      "guest": "지*",
+      "checkin": "2026-12-29",
+      "checkin_time": "15:00",
+      "checkout": "2026-12-30",
+      "checkout_time": "12:00",
+      "nights": 1,
+      "adults": 4,
+      "children": 0,
+      "infants": 0,
+      "guests_display": 4,
+      "pets": [],
+      "ops_notes": [
+        "4인 — 침구 2세트"
+      ],
+      "host_notes": []
+    },
+    {
+      "id": "",
+      "guest": "혜*",
+      "checkin": "2026-12-30",
+      "checkin_time": "15:00",
+      "checkout": "2026-12-31",
+      "checkout_time": "12:00",
+      "nights": 1,
+      "adults": 8,
+      "children": 0,
+      "infants": 0,
+      "guests_display": 8,
+      "pets": [],
+      "ops_notes": [
+        "8인 대인원 — 침구 4세트·수건 풀세팅"
       ],
       "host_notes": []
     },
